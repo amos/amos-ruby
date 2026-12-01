@@ -42,6 +42,7 @@ docs/CardProfileInput.md
 docs/Charge.md
 docs/ChargesApi.md
 docs/ConfirmLegalEntityApplicationPrincipalEmailVerificationRequest.md
+docs/ConfirmLegalEntityApplicationPrincipalPhoneVerificationRequest.md
 docs/ConfirmPaymentIntentWithEmbeddedPaymentMethodInput.md
 docs/ConfirmPaymentIntentWithPaymentMethodIdInput.md
 docs/ConfirmPaymentIntentWithPaymentMethodInput.md
@@ -332,6 +333,7 @@ lib/amos/models/card_profile.rb
 lib/amos/models/card_profile_input.rb
 lib/amos/models/charge.rb
 lib/amos/models/confirm_legal_entity_application_principal_email_verification_request.rb
+lib/amos/models/confirm_legal_entity_application_principal_phone_verification_request.rb
 lib/amos/models/confirm_payment_intent_with_embedded_payment_method_input.rb
 lib/amos/models/confirm_payment_intent_with_payment_method_id_input.rb
 lib/amos/models/confirm_payment_intent_with_payment_method_input.rb
@@ -525,12 +527,5 @@ lib/amos/models/webhook_event_payload.rb
 lib/amos/models/webhook_event_type.rb
 lib/amos/models/webhook_request.rb
 lib/amos/version.rb
-spec/models/accept_legal_entity_application_principal_invitation_request_spec.rb
-spec/models/confirm_legal_entity_application_principal_email_verification_request_spec.rb
-spec/models/identity_verification_link_token_spec.rb
-spec/models/legal_entity_application_principal_checks_email_spec.rb
-spec/models/legal_entity_application_principal_checks_spec.rb
-spec/models/legal_entity_application_principal_invitation_acceptance_spec.rb
-spec/models/legal_entity_principal_memberships_inner_spec.rb
-spec/models/record_legal_entity_application_principal_identity_verification_request_spec.rb
+spec/models/confirm_legal_entity_application_principal_phone_verification_request_spec.rb
 spec/spec_helper.rb

@@ -21,7 +21,7 @@ module Amos
 
     attr_accessor :organization_id
 
-    # Set when the application is provisionally approved or approved and the legal entity is created.
+    # Set when the application is provisionally approved or approved and the legal entity is created. 
     attr_accessor :legal_entity_id
 
     attr_accessor :entity_type

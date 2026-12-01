@@ -15,7 +15,7 @@ require 'time'
 
 module Amos
   class RecordLegalEntityApplicationPrincipalIdentityVerificationRequest < ApiModelBase
-    # Link session id from Plaid Link's onSuccess metadata (`metadata.link_session_id`). Plaid uses that value as the identity verification id.
+    # Link session id from Plaid Link's onSuccess metadata (`metadata.link_session_id`). Plaid uses that value as the identity verification id. 
     attr_accessor :session_id
 
     # Attribute mapping from ruby-style variable name to JSON key.

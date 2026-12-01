@@ -66,7 +66,7 @@ module Amos
 
     attr_accessor :primary_contact_phone
 
-    # Set while the merchant is provisionally approved. Cleared on full approval.
+    # Set while the merchant is provisionally approved. Cleared on full approval. 
     attr_accessor :provisional_expires_at
 
     attr_accessor :purchase_currency
@@ -80,6 +80,10 @@ module Amos
     attr_accessor :street_address2
 
     attr_accessor :sub_merchant_id
+
+    attr_accessor :support_email
+
+    attr_accessor :support_phone
 
     attr_accessor :website_url
 
@@ -144,6 +148,8 @@ module Amos
         :'street_address1' => :'street_address1',
         :'street_address2' => :'street_address2',
         :'sub_merchant_id' => :'sub_merchant_id',
+        :'support_email' => :'support_email',
+        :'support_phone' => :'support_phone',
         :'website_url' => :'website_url',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at'
@@ -195,6 +201,8 @@ module Amos
         :'street_address1' => :'String',
         :'street_address2' => :'String',
         :'sub_merchant_id' => :'String',
+        :'support_email' => :'String',
+        :'support_phone' => :'String',
         :'website_url' => :'String',
         :'created_at' => :'Time',
         :'updated_at' => :'Time'
@@ -357,6 +365,14 @@ module Amos
         self.sub_merchant_id = attributes[:'sub_merchant_id']
       end
 
+      if attributes.key?(:'support_email')
+        self.support_email = attributes[:'support_email']
+      end
+
+      if attributes.key?(:'support_phone')
+        self.support_phone = attributes[:'support_phone']
+      end
+
       if attributes.key?(:'website_url')
         self.website_url = attributes[:'website_url']
       end
@@ -422,6 +438,8 @@ module Amos
           street_address1 == o.street_address1 &&
           street_address2 == o.street_address2 &&
           sub_merchant_id == o.sub_merchant_id &&
+          support_email == o.support_email &&
+          support_phone == o.support_phone &&
           website_url == o.website_url &&
           created_at == o.created_at &&
           updated_at == o.updated_at
@@ -436,7 +454,7 @@ module Amos
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, active, organization_id, legal_entity_id, allowed_payment_methods, business_category, business_description, city, country_code, customer_service_number, has_accepted_credit_cards, dba_name, echeck_billing_descriptor, echeck_company_name, echeck_enabled, hard_coded_billing_descriptor, max_transaction_amount, merchant_application_id, mcc, naics_code, postal_code, primary_contact_email_address, primary_contact_first_name, primary_contact_last_name, primary_contact_phone, provisional_expires_at, purchase_currency, settlement_currency, state_province, street_address1, street_address2, sub_merchant_id, website_url, created_at, updated_at].hash
+      [id, active, organization_id, legal_entity_id, allowed_payment_methods, business_category, business_description, city, country_code, customer_service_number, has_accepted_credit_cards, dba_name, echeck_billing_descriptor, echeck_company_name, echeck_enabled, hard_coded_billing_descriptor, max_transaction_amount, merchant_application_id, mcc, naics_code, postal_code, primary_contact_email_address, primary_contact_first_name, primary_contact_last_name, primary_contact_phone, provisional_expires_at, purchase_currency, settlement_currency, state_province, street_address1, street_address2, sub_merchant_id, support_email, support_phone, website_url, created_at, updated_at].hash
     end
 
     # Builds the object from hash

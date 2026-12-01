@@ -258,7 +258,7 @@ api_instance = Amos::SubscriptionsApi.new
 opts = {
   page: 56, # Integer | The page of results to retrieve.
   per_page: 56, # Integer | Number of results per page.
-  state: 'state_example' # String | 
+  state: 'active' # String | 
 }
 
 begin

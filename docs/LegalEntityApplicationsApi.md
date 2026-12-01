@@ -7,10 +7,10 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 | [**approve_legal_entity_application**](LegalEntityApplicationsApi.md#approve_legal_entity_application) | **POST** /legal_entity_applications/{id}/approve | Approve a legal entity application |
 | [**create_legal_entity_application**](LegalEntityApplicationsApi.md#create_legal_entity_application) | **POST** /legal_entity_applications | Create a legal entity application |
 | [**create_legal_entity_application_embed_token**](LegalEntityApplicationsApi.md#create_legal_entity_application_embed_token) | **POST** /legal_entity_applications/{id}/embed_token | Mint an embed token for a legal entity application |
-| [**get_embed_legal_entity_application**](LegalEntityApplicationsApi.md#get_embed_legal_entity_application) | **GET** /embed/legal_entity_applications/{id} | Retrieve the legal entity application for an embed token |
+| [**get_embed_legal_entity_application**](LegalEntityApplicationsApi.md#get_embed_legal_entity_application) | **GET** /embed/legal_entity_application | Retrieve the legal entity application for an embed token |
 | [**get_legal_entity_application**](LegalEntityApplicationsApi.md#get_legal_entity_application) | **GET** /legal_entity_applications/{id} | Retrieve a legal entity application by ID |
 | [**submit_legal_entity_application**](LegalEntityApplicationsApi.md#submit_legal_entity_application) | **POST** /legal_entity_applications/{id}/submit | Submit a legal entity application |
-| [**update_embed_legal_entity_application**](LegalEntityApplicationsApi.md#update_embed_legal_entity_application) | **PUT** /embed/legal_entity_applications/{id} | Update a pending or needs-information legal entity application |
+| [**update_embed_legal_entity_application**](LegalEntityApplicationsApi.md#update_embed_legal_entity_application) | **PUT** /embed/legal_entity_application | Update a pending or needs-information legal entity application |
 | [**update_legal_entity_application**](LegalEntityApplicationsApi.md#update_legal_entity_application) | **PUT** /legal_entity_applications/{id} | Update a pending legal entity application |
 
 
@@ -236,7 +236,7 @@ end
 
 ## get_embed_legal_entity_application
 
-> <LegalEntityApplication> get_embed_legal_entity_application(id)
+> <LegalEntityApplication> get_embed_legal_entity_application
 
 Retrieve the legal entity application for an embed token
 
@@ -254,11 +254,10 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::LegalEntityApplicationsApi.new
-id = 'id_example' # String | 
 
 begin
   # Retrieve the legal entity application for an embed token
-  result = api_instance.get_embed_legal_entity_application(id)
+  result = api_instance.get_embed_legal_entity_application
   p result
 rescue Amos::ApiError => e
   puts "Error when calling LegalEntityApplicationsApi->get_embed_legal_entity_application: #{e}"
@@ -269,12 +268,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<LegalEntityApplication>, Integer, Hash)> get_embed_legal_entity_application_with_http_info(id)
+> <Array(<LegalEntityApplication>, Integer, Hash)> get_embed_legal_entity_application_with_http_info
 
 ```ruby
 begin
   # Retrieve the legal entity application for an embed token
-  data, status_code, headers = api_instance.get_embed_legal_entity_application_with_http_info(id)
+  data, status_code, headers = api_instance.get_embed_legal_entity_application_with_http_info
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <LegalEntityApplication>
@@ -285,9 +284,7 @@ end
 
 ### Parameters
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **id** | **String** |  |  |
+This endpoint does not need any parameter.
 
 ### Return type
 
@@ -449,7 +446,7 @@ end
 
 ## update_embed_legal_entity_application
 
-> <LegalEntityApplication> update_embed_legal_entity_application(id, update_legal_entity_application_request)
+> <LegalEntityApplication> update_embed_legal_entity_application(update_legal_entity_application_request)
 
 Update a pending or needs-information legal entity application
 
@@ -469,12 +466,11 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::LegalEntityApplicationsApi.new
-id = 'id_example' # String | 
 update_legal_entity_application_request = Amos::UpdateLegalEntityApplicationRequest.new({legal_entity_application: Amos::UpdateLegalEntityApplicationInput.new}) # UpdateLegalEntityApplicationRequest | 
 
 begin
   # Update a pending or needs-information legal entity application
-  result = api_instance.update_embed_legal_entity_application(id, update_legal_entity_application_request)
+  result = api_instance.update_embed_legal_entity_application(update_legal_entity_application_request)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling LegalEntityApplicationsApi->update_embed_legal_entity_application: #{e}"
@@ -485,12 +481,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<LegalEntityApplication>, Integer, Hash)> update_embed_legal_entity_application_with_http_info(id, update_legal_entity_application_request)
+> <Array(<LegalEntityApplication>, Integer, Hash)> update_embed_legal_entity_application_with_http_info(update_legal_entity_application_request)
 
 ```ruby
 begin
   # Update a pending or needs-information legal entity application
-  data, status_code, headers = api_instance.update_embed_legal_entity_application_with_http_info(id, update_legal_entity_application_request)
+  data, status_code, headers = api_instance.update_embed_legal_entity_application_with_http_info(update_legal_entity_application_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <LegalEntityApplication>
@@ -503,7 +499,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** |  |  |
 | **update_legal_entity_application_request** | [**UpdateLegalEntityApplicationRequest**](UpdateLegalEntityApplicationRequest.md) |  |  |
 
 ### Return type

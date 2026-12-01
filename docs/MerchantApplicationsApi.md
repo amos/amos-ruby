@@ -4,18 +4,18 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**create_embed_merchant_application**](MerchantApplicationsApi.md#create_embed_merchant_application) | **POST** /embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications | Create a merchant application for the embedded application |
+| [**create_embed_merchant_application**](MerchantApplicationsApi.md#create_embed_merchant_application) | **POST** /embed/merchant_applications | Create a merchant application for the embedded application |
 | [**create_merchant_application**](MerchantApplicationsApi.md#create_merchant_application) | **POST** /merchant_applications | Create a merchant application |
-| [**get_embed_merchant_application**](MerchantApplicationsApi.md#get_embed_merchant_application) | **GET** /embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications/{id} | Retrieve a merchant application for the embedded application |
+| [**get_embed_merchant_application**](MerchantApplicationsApi.md#get_embed_merchant_application) | **GET** /embed/merchant_applications/{id} | Retrieve a merchant application for the embedded application |
 | [**get_merchant_application**](MerchantApplicationsApi.md#get_merchant_application) | **GET** /merchant_applications/{id} | Retrieve a merchant application by ID |
-| [**list_embed_merchant_applications**](MerchantApplicationsApi.md#list_embed_merchant_applications) | **GET** /embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications | List merchant applications for the embedded application |
-| [**update_embed_merchant_application**](MerchantApplicationsApi.md#update_embed_merchant_application) | **PUT** /embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications/{id} | Update a merchant application for the embedded application |
+| [**list_embed_merchant_applications**](MerchantApplicationsApi.md#list_embed_merchant_applications) | **GET** /embed/merchant_applications | List merchant applications for the embedded application |
+| [**update_embed_merchant_application**](MerchantApplicationsApi.md#update_embed_merchant_application) | **PUT** /embed/merchant_applications/{id} | Update a merchant application for the embedded application |
 | [**update_merchant_application**](MerchantApplicationsApi.md#update_merchant_application) | **PUT** /merchant_applications/{id} | Update a pending merchant application |
 
 
 ## create_embed_merchant_application
 
-> <MerchantApplication> create_embed_merchant_application(legal_entity_application_id, create_merchant_application_request)
+> <MerchantApplication> create_embed_merchant_application(create_merchant_application_request)
 
 Create a merchant application for the embedded application
 
@@ -35,12 +35,11 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::MerchantApplicationsApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 create_merchant_application_request = Amos::CreateMerchantApplicationRequest.new({merchant_application: Amos::CreateMerchantApplicationInput.new}) # CreateMerchantApplicationRequest | 
 
 begin
   # Create a merchant application for the embedded application
-  result = api_instance.create_embed_merchant_application(legal_entity_application_id, create_merchant_application_request)
+  result = api_instance.create_embed_merchant_application(create_merchant_application_request)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling MerchantApplicationsApi->create_embed_merchant_application: #{e}"
@@ -51,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<MerchantApplication>, Integer, Hash)> create_embed_merchant_application_with_http_info(legal_entity_application_id, create_merchant_application_request)
+> <Array(<MerchantApplication>, Integer, Hash)> create_embed_merchant_application_with_http_info(create_merchant_application_request)
 
 ```ruby
 begin
   # Create a merchant application for the embedded application
-  data, status_code, headers = api_instance.create_embed_merchant_application_with_http_info(legal_entity_application_id, create_merchant_application_request)
+  data, status_code, headers = api_instance.create_embed_merchant_application_with_http_info(create_merchant_application_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <MerchantApplication>
@@ -69,7 +68,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **create_merchant_application_request** | [**CreateMerchantApplicationRequest**](CreateMerchantApplicationRequest.md) |  |  |
 
 ### Return type
@@ -160,7 +158,7 @@ end
 
 ## get_embed_merchant_application
 
-> <MerchantApplication> get_embed_merchant_application(legal_entity_application_id, id)
+> <MerchantApplication> get_embed_merchant_application(id)
 
 Retrieve a merchant application for the embedded application
 
@@ -178,12 +176,11 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::MerchantApplicationsApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 id = 'id_example' # String | 
 
 begin
   # Retrieve a merchant application for the embedded application
-  result = api_instance.get_embed_merchant_application(legal_entity_application_id, id)
+  result = api_instance.get_embed_merchant_application(id)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling MerchantApplicationsApi->get_embed_merchant_application: #{e}"
@@ -194,12 +191,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<MerchantApplication>, Integer, Hash)> get_embed_merchant_application_with_http_info(legal_entity_application_id, id)
+> <Array(<MerchantApplication>, Integer, Hash)> get_embed_merchant_application_with_http_info(id)
 
 ```ruby
 begin
   # Retrieve a merchant application for the embedded application
-  data, status_code, headers = api_instance.get_embed_merchant_application_with_http_info(legal_entity_application_id, id)
+  data, status_code, headers = api_instance.get_embed_merchant_application_with_http_info(id)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <MerchantApplication>
@@ -212,7 +209,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **id** | **String** |  |  |
 
 ### Return type
@@ -303,7 +299,7 @@ end
 
 ## list_embed_merchant_applications
 
-> <ListEmbedMerchantApplications> list_embed_merchant_applications(legal_entity_application_id, opts)
+> <ListEmbedMerchantApplications> list_embed_merchant_applications(opts)
 
 List merchant applications for the embedded application
 
@@ -321,7 +317,6 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::MerchantApplicationsApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 opts = {
   page: 56, # Integer | The page of results to retrieve.
   per_page: 56 # Integer | Number of results per page.
@@ -329,7 +324,7 @@ opts = {
 
 begin
   # List merchant applications for the embedded application
-  result = api_instance.list_embed_merchant_applications(legal_entity_application_id, opts)
+  result = api_instance.list_embed_merchant_applications(opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling MerchantApplicationsApi->list_embed_merchant_applications: #{e}"
@@ -340,12 +335,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListEmbedMerchantApplications>, Integer, Hash)> list_embed_merchant_applications_with_http_info(legal_entity_application_id, opts)
+> <Array(<ListEmbedMerchantApplications>, Integer, Hash)> list_embed_merchant_applications_with_http_info(opts)
 
 ```ruby
 begin
   # List merchant applications for the embedded application
-  data, status_code, headers = api_instance.list_embed_merchant_applications_with_http_info(legal_entity_application_id, opts)
+  data, status_code, headers = api_instance.list_embed_merchant_applications_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ListEmbedMerchantApplications>
@@ -358,7 +353,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **page** | **Integer** | The page of results to retrieve. | [optional] |
 | **per_page** | **Integer** | Number of results per page. | [optional] |
 
@@ -378,7 +372,7 @@ end
 
 ## update_embed_merchant_application
 
-> <MerchantApplication> update_embed_merchant_application(legal_entity_application_id, id, update_merchant_application_request)
+> <MerchantApplication> update_embed_merchant_application(id, update_merchant_application_request)
 
 Update a merchant application for the embedded application
 
@@ -396,13 +390,12 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::MerchantApplicationsApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 id = 'id_example' # String | 
 update_merchant_application_request = Amos::UpdateMerchantApplicationRequest.new({merchant_application: Amos::UpdateMerchantApplicationInput.new}) # UpdateMerchantApplicationRequest | 
 
 begin
   # Update a merchant application for the embedded application
-  result = api_instance.update_embed_merchant_application(legal_entity_application_id, id, update_merchant_application_request)
+  result = api_instance.update_embed_merchant_application(id, update_merchant_application_request)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling MerchantApplicationsApi->update_embed_merchant_application: #{e}"
@@ -413,12 +406,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<MerchantApplication>, Integer, Hash)> update_embed_merchant_application_with_http_info(legal_entity_application_id, id, update_merchant_application_request)
+> <Array(<MerchantApplication>, Integer, Hash)> update_embed_merchant_application_with_http_info(id, update_merchant_application_request)
 
 ```ruby
 begin
   # Update a merchant application for the embedded application
-  data, status_code, headers = api_instance.update_embed_merchant_application_with_http_info(legal_entity_application_id, id, update_merchant_application_request)
+  data, status_code, headers = api_instance.update_embed_merchant_application_with_http_info(id, update_merchant_application_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <MerchantApplication>
@@ -431,7 +424,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **id** | **String** |  |  |
 | **update_merchant_application_request** | [**UpdateMerchantApplicationRequest**](UpdateMerchantApplicationRequest.md) |  |  |
 

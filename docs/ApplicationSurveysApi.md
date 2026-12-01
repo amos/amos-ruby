@@ -5,11 +5,11 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
 | [**create_application_survey**](ApplicationSurveysApi.md#create_application_survey) | **POST** /application_surveys | Create an application survey |
-| [**create_embed_application_survey**](ApplicationSurveysApi.md#create_embed_application_survey) | **POST** /embed/legal_entity_applications/{legal_entity_application_id}/application_survey | Create a survey for the embedded application |
+| [**create_embed_application_survey**](ApplicationSurveysApi.md#create_embed_application_survey) | **POST** /embed/application_survey | Create a survey for the embedded application |
 | [**get_application_survey**](ApplicationSurveysApi.md#get_application_survey) | **GET** /application_surveys/{id} | Retrieve an application survey by ID |
-| [**get_embed_application_survey**](ApplicationSurveysApi.md#get_embed_application_survey) | **GET** /embed/legal_entity_applications/{legal_entity_application_id}/application_survey | Retrieve the survey for the embedded application |
+| [**get_embed_application_survey**](ApplicationSurveysApi.md#get_embed_application_survey) | **GET** /embed/application_survey | Retrieve the survey for the embedded application |
 | [**update_application_survey**](ApplicationSurveysApi.md#update_application_survey) | **PUT** /application_surveys/{id} | Update an application survey |
-| [**update_embed_application_survey**](ApplicationSurveysApi.md#update_embed_application_survey) | **PUT** /embed/legal_entity_applications/{legal_entity_application_id}/application_survey | Update the survey for the embedded application |
+| [**update_embed_application_survey**](ApplicationSurveysApi.md#update_embed_application_survey) | **PUT** /embed/application_survey | Update the survey for the embedded application |
 
 
 ## create_application_survey
@@ -86,7 +86,7 @@ end
 
 ## create_embed_application_survey
 
-> <ApplicationSurvey> create_embed_application_survey(legal_entity_application_id, update_application_survey_request)
+> <ApplicationSurvey> create_embed_application_survey(update_application_survey_request)
 
 Create a survey for the embedded application
 
@@ -104,12 +104,11 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::ApplicationSurveysApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 update_application_survey_request = Amos::UpdateApplicationSurveyRequest.new({application_survey: Amos::UpdateApplicationSurveyInput.new}) # UpdateApplicationSurveyRequest | 
 
 begin
   # Create a survey for the embedded application
-  result = api_instance.create_embed_application_survey(legal_entity_application_id, update_application_survey_request)
+  result = api_instance.create_embed_application_survey(update_application_survey_request)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling ApplicationSurveysApi->create_embed_application_survey: #{e}"
@@ -120,12 +119,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ApplicationSurvey>, Integer, Hash)> create_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request)
+> <Array(<ApplicationSurvey>, Integer, Hash)> create_embed_application_survey_with_http_info(update_application_survey_request)
 
 ```ruby
 begin
   # Create a survey for the embedded application
-  data, status_code, headers = api_instance.create_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request)
+  data, status_code, headers = api_instance.create_embed_application_survey_with_http_info(update_application_survey_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ApplicationSurvey>
@@ -138,7 +137,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **update_application_survey_request** | [**UpdateApplicationSurveyRequest**](UpdateApplicationSurveyRequest.md) |  |  |
 
 ### Return type
@@ -229,7 +227,7 @@ end
 
 ## get_embed_application_survey
 
-> <ApplicationSurvey> get_embed_application_survey(legal_entity_application_id)
+> <ApplicationSurvey> get_embed_application_survey
 
 Retrieve the survey for the embedded application
 
@@ -247,11 +245,10 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::ApplicationSurveysApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 
 begin
   # Retrieve the survey for the embedded application
-  result = api_instance.get_embed_application_survey(legal_entity_application_id)
+  result = api_instance.get_embed_application_survey
   p result
 rescue Amos::ApiError => e
   puts "Error when calling ApplicationSurveysApi->get_embed_application_survey: #{e}"
@@ -262,12 +259,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ApplicationSurvey>, Integer, Hash)> get_embed_application_survey_with_http_info(legal_entity_application_id)
+> <Array(<ApplicationSurvey>, Integer, Hash)> get_embed_application_survey_with_http_info
 
 ```ruby
 begin
   # Retrieve the survey for the embedded application
-  data, status_code, headers = api_instance.get_embed_application_survey_with_http_info(legal_entity_application_id)
+  data, status_code, headers = api_instance.get_embed_application_survey_with_http_info
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ApplicationSurvey>
@@ -278,9 +275,7 @@ end
 
 ### Parameters
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
+This endpoint does not need any parameter.
 
 ### Return type
 
@@ -372,7 +367,7 @@ end
 
 ## update_embed_application_survey
 
-> <ApplicationSurvey> update_embed_application_survey(legal_entity_application_id, update_application_survey_request)
+> <ApplicationSurvey> update_embed_application_survey(update_application_survey_request)
 
 Update the survey for the embedded application
 
@@ -390,12 +385,11 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::ApplicationSurveysApi.new
-legal_entity_application_id = 'legal_entity_application_id_example' # String | 
 update_application_survey_request = Amos::UpdateApplicationSurveyRequest.new({application_survey: Amos::UpdateApplicationSurveyInput.new}) # UpdateApplicationSurveyRequest | 
 
 begin
   # Update the survey for the embedded application
-  result = api_instance.update_embed_application_survey(legal_entity_application_id, update_application_survey_request)
+  result = api_instance.update_embed_application_survey(update_application_survey_request)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling ApplicationSurveysApi->update_embed_application_survey: #{e}"
@@ -406,12 +400,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ApplicationSurvey>, Integer, Hash)> update_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request)
+> <Array(<ApplicationSurvey>, Integer, Hash)> update_embed_application_survey_with_http_info(update_application_survey_request)
 
 ```ruby
 begin
   # Update the survey for the embedded application
-  data, status_code, headers = api_instance.update_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request)
+  data, status_code, headers = api_instance.update_embed_application_survey_with_http_info(update_application_survey_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ApplicationSurvey>
@@ -424,7 +418,6 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **legal_entity_application_id** | **String** |  |  |
 | **update_application_survey_request** | [**UpdateApplicationSurveyRequest**](UpdateApplicationSurveyRequest.md) |  |  |
 
 ### Return type

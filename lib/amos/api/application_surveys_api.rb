@@ -86,34 +86,28 @@ module Amos
     end
 
     # Create a survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param update_application_survey_request [UpdateApplicationSurveyRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ApplicationSurvey]
-    def create_embed_application_survey(legal_entity_application_id, update_application_survey_request, opts = {})
-      data, _status_code, _headers = create_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request, opts)
+    def create_embed_application_survey(update_application_survey_request, opts = {})
+      data, _status_code, _headers = create_embed_application_survey_with_http_info(update_application_survey_request, opts)
       data
     end
 
     # Create a survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param update_application_survey_request [UpdateApplicationSurveyRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApplicationSurvey, Integer, Hash)>] ApplicationSurvey data, response status code and response headers
-    def create_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request, opts = {})
+    def create_embed_application_survey_with_http_info(update_application_survey_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ApplicationSurveysApi.create_embed_application_survey ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling ApplicationSurveysApi.create_embed_application_survey"
       end
       # verify the required parameter 'update_application_survey_request' is set
       if @api_client.config.client_side_validation && update_application_survey_request.nil?
         fail ArgumentError, "Missing the required parameter 'update_application_survey_request' when calling ApplicationSurveysApi.create_embed_application_survey"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/application_survey'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/application_survey'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -219,28 +213,22 @@ module Amos
     end
 
     # Retrieve the survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [ApplicationSurvey]
-    def get_embed_application_survey(legal_entity_application_id, opts = {})
-      data, _status_code, _headers = get_embed_application_survey_with_http_info(legal_entity_application_id, opts)
+    def get_embed_application_survey(opts = {})
+      data, _status_code, _headers = get_embed_application_survey_with_http_info(opts)
       data
     end
 
     # Retrieve the survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApplicationSurvey, Integer, Hash)>] ApplicationSurvey data, response status code and response headers
-    def get_embed_application_survey_with_http_info(legal_entity_application_id, opts = {})
+    def get_embed_application_survey_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ApplicationSurveysApi.get_embed_application_survey ...'
       end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling ApplicationSurveysApi.get_embed_application_survey"
-      end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/application_survey'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/application_survey'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -352,34 +340,28 @@ module Amos
     end
 
     # Update the survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param update_application_survey_request [UpdateApplicationSurveyRequest] 
     # @param [Hash] opts the optional parameters
     # @return [ApplicationSurvey]
-    def update_embed_application_survey(legal_entity_application_id, update_application_survey_request, opts = {})
-      data, _status_code, _headers = update_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request, opts)
+    def update_embed_application_survey(update_application_survey_request, opts = {})
+      data, _status_code, _headers = update_embed_application_survey_with_http_info(update_application_survey_request, opts)
       data
     end
 
     # Update the survey for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param update_application_survey_request [UpdateApplicationSurveyRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApplicationSurvey, Integer, Hash)>] ApplicationSurvey data, response status code and response headers
-    def update_embed_application_survey_with_http_info(legal_entity_application_id, update_application_survey_request, opts = {})
+    def update_embed_application_survey_with_http_info(update_application_survey_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ApplicationSurveysApi.update_embed_application_survey ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling ApplicationSurveysApi.update_embed_application_survey"
       end
       # verify the required parameter 'update_application_survey_request' is set
       if @api_client.config.client_side_validation && update_application_survey_request.nil?
         fail ArgumentError, "Missing the required parameter 'update_application_survey_request' when calling ApplicationSurveysApi.update_embed_application_survey"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/application_survey'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/application_survey'
 
       # query parameters
       query_params = opts[:query_params] || {}

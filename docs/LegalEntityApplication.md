@@ -7,7 +7,7 @@
 | **id** | **String** |  | [optional] |
 | **legal_name** | **String** |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
-| **legal_entity_id** | **String** | Set when the application is provisionally approved or approved and the legal entity is created. | [optional] |
+| **legal_entity_id** | **String** | Set when the application is provisionally approved or approved and the legal entity is created.  | [optional] |
 | **entity_type** | [**LegalEntityEntityType**](LegalEntityEntityType.md) |  | [optional] |
 | **ownership_type** | [**LegalEntityOwnershipType**](LegalEntityOwnershipType.md) |  | [optional] |
 | **contact_email** | **String** |  | [optional] |

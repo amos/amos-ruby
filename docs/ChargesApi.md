@@ -108,7 +108,8 @@ opts = {
   page: 56, # Integer | The page of results to retrieve.
   per_page: 56, # Integer | Number of results per page.
   payment_intent_id: 'payment_intent_id_example', # String | The ID of the payment intent to filter by
-  customer_id: 'customer_id_example' # String | The customer ID to filter by
+  customer_id: 'customer_id_example', # String | The customer ID to filter by
+  metadata: { key: { key: 'inner_example'}} # Hash<String, String> | Only charges whose metadata contains every given key and value, for example `metadata[order_id]=100`. 
 }
 
 begin
@@ -146,6 +147,7 @@ end
 | **per_page** | **Integer** | Number of results per page. | [optional] |
 | **payment_intent_id** | **String** | The ID of the payment intent to filter by | [optional] |
 | **customer_id** | **String** | The customer ID to filter by | [optional] |
+| **metadata** | [**Hash&lt;String, String&gt;**](String.md) | Only charges whose metadata contains every given key and value, for example &#x60;metadata[order_id]&#x3D;100&#x60;.  | [optional] |
 
 ### Return type
 

@@ -53,8 +53,17 @@ module Amos
 
     attr_accessor :title
 
-    # When the principal confirmed their email, by entering an emailed code or accepting an invitation. Reset to null when the email changes. The embedded application moves to submitted only once at least one principal has verified both email and identity. Admin approval requires every principal to have verified their email and identity, unless the underwriter skips that check. The API-key approve route does not. 
+    # When the principal's email was confirmed, by entering an emailed code, accepting an invitation, or an admin marking it verified. Reset to null when the email changes. The embedded application moves to submitted only once at least one principal has verified both email and identity. Admin approval requires every principal to have verified their email and identity, unless the underwriter skips that check. The API-key approve route does not. 
     attr_accessor :email_verified_at
+
+    # When an admin marked the principal's email verified after a check done outside the emailed code. Null when the principal confirmed it themselves, or it is not verified. Changing the email clears it. 
+    attr_accessor :email_manually_verified_at
+
+    # When the principal's `contact_phone` was confirmed, by entering a code texted to it or an admin marking it verified. Reset to null when `contact_phone` changes. 
+    attr_accessor :phone_verified_at
+
+    # When an admin marked the principal's phone verified after a check done outside the texted code. Null when the principal confirmed it themselves, or it is not verified. Changing `contact_phone` clears it. 
+    attr_accessor :phone_manually_verified_at
 
     # When the principal's open invitation was sent. Null when there is none.
     attr_accessor :invitation_sent_at
@@ -62,16 +71,16 @@ module Amos
     # When the principal's open invitation expires. Null when there is none.
     attr_accessor :invitation_expires_at
 
-    # When the principal accepted the invitation that still backs their embed session. Null when there is no live session. Revoking the invitation clears it. The email can stay verified.
+    # When the principal accepted the invitation that still backs their embed session. Null when there is no live session. Revoking the invitation clears it. The email can stay verified. 
     attr_accessor :invitation_accepted_at
 
-    # Status of the principal's latest Plaid Identity Verification. Null until a Link session is recorded. Completing Link means the applicant submitted the steps the template asked for, including a camera selfie when the template includes Selfie Check. `success` means those checks passed.
+    # Status of the principal's latest Plaid Identity Verification. Null until a Link session is recorded. Completing Link means the applicant submitted the steps the template asked for, including a camera selfie when the template includes Selfie Check. `success` means those checks passed. 
     attr_accessor :identity_verification_status
 
-    # When an admin marked the principal's identity verified after a check done outside Plaid. Null otherwise.
+    # When an admin marked the principal's identity verified after a check done outside Plaid. Null otherwise. 
     attr_accessor :identity_manually_verified_at
 
-    # True when Plaid identity verification is `success` or `pending_review`, or an admin verified the identity. Email is tracked separately in `email_verified_at`.
+    # True when Plaid identity verification is `success` or `pending_review`, or an admin verified the identity. Email and phone are tracked separately in `email_verified_at` and `phone_verified_at`. 
     attr_accessor :identity_verified
 
     attr_accessor :created_at
@@ -123,6 +132,9 @@ module Amos
         :'tax_id_last4' => :'tax_id_last4',
         :'title' => :'title',
         :'email_verified_at' => :'email_verified_at',
+        :'email_manually_verified_at' => :'email_manually_verified_at',
+        :'phone_verified_at' => :'phone_verified_at',
+        :'phone_manually_verified_at' => :'phone_manually_verified_at',
         :'invitation_sent_at' => :'invitation_sent_at',
         :'invitation_expires_at' => :'invitation_expires_at',
         :'invitation_accepted_at' => :'invitation_accepted_at',
@@ -167,6 +179,9 @@ module Amos
         :'tax_id_last4' => :'String',
         :'title' => :'String',
         :'email_verified_at' => :'Time',
+        :'email_manually_verified_at' => :'Time',
+        :'phone_verified_at' => :'Time',
+        :'phone_manually_verified_at' => :'Time',
         :'invitation_sent_at' => :'Time',
         :'invitation_expires_at' => :'Time',
         :'invitation_accepted_at' => :'Time',
@@ -183,6 +198,9 @@ module Amos
       Set.new([
         :'legal_entity_id',
         :'email_verified_at',
+        :'email_manually_verified_at',
+        :'phone_verified_at',
+        :'phone_manually_verified_at',
         :'invitation_sent_at',
         :'invitation_expires_at',
         :'invitation_accepted_at',
@@ -290,6 +308,18 @@ module Amos
         self.email_verified_at = attributes[:'email_verified_at']
       end
 
+      if attributes.key?(:'email_manually_verified_at')
+        self.email_manually_verified_at = attributes[:'email_manually_verified_at']
+      end
+
+      if attributes.key?(:'phone_verified_at')
+        self.phone_verified_at = attributes[:'phone_verified_at']
+      end
+
+      if attributes.key?(:'phone_manually_verified_at')
+        self.phone_manually_verified_at = attributes[:'phone_manually_verified_at']
+      end
+
       if attributes.key?(:'invitation_sent_at')
         self.invitation_sent_at = attributes[:'invitation_sent_at']
       end
@@ -387,6 +417,9 @@ module Amos
           tax_id_last4 == o.tax_id_last4 &&
           title == o.title &&
           email_verified_at == o.email_verified_at &&
+          email_manually_verified_at == o.email_manually_verified_at &&
+          phone_verified_at == o.phone_verified_at &&
+          phone_manually_verified_at == o.phone_manually_verified_at &&
           invitation_sent_at == o.invitation_sent_at &&
           invitation_expires_at == o.invitation_expires_at &&
           invitation_accepted_at == o.invitation_accepted_at &&
@@ -406,7 +439,7 @@ module Amos
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, legal_entity_application_id, legal_entity_id, application_state, checks, first_name, last_name, email, date_of_birth, address_line1, address_line2, city, state, country, postal_code, stake_percent, contact_phone, tax_id_last4, title, email_verified_at, invitation_sent_at, invitation_expires_at, invitation_accepted_at, identity_verification_status, identity_manually_verified_at, identity_verified, created_at, updated_at].hash
+      [id, legal_entity_application_id, legal_entity_id, application_state, checks, first_name, last_name, email, date_of_birth, address_line1, address_line2, city, state, country, postal_code, stake_percent, contact_phone, tax_id_last4, title, email_verified_at, email_manually_verified_at, phone_verified_at, phone_manually_verified_at, invitation_sent_at, invitation_expires_at, invitation_accepted_at, identity_verification_status, identity_manually_verified_at, identity_verified, created_at, updated_at].hash
     end
 
     # Builds the object from hash

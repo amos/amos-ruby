@@ -20,34 +20,28 @@ module Amos
       @api_client = api_client
     end
     # Complete an onboarding file upload
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [FileDownload]
-    def complete_embed_file_upload(legal_entity_application_id, id, opts = {})
-      data, _status_code, _headers = complete_embed_file_upload_with_http_info(legal_entity_application_id, id, opts)
+    def complete_embed_file_upload(id, opts = {})
+      data, _status_code, _headers = complete_embed_file_upload_with_http_info(id, opts)
       data
     end
 
     # Complete an onboarding file upload
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(FileDownload, Integer, Hash)>] FileDownload data, response status code and response headers
-    def complete_embed_file_upload_with_http_info(legal_entity_application_id, id, opts = {})
+    def complete_embed_file_upload_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FileUploadsApi.complete_embed_file_upload ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling FileUploadsApi.complete_embed_file_upload"
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling FileUploadsApi.complete_embed_file_upload"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/file_uploads/{id}/complete'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s)).sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/file_uploads/{id}/complete'.sub('{id}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -149,35 +143,29 @@ module Amos
 
     # Create a file upload for the embedded application
     # Purpose must be `identity` or `business`. Returns upload instructions for the iframe to PUT the file. 
-    # @param legal_entity_application_id [String] 
     # @param create_file_upload_request [CreateFileUploadRequest] 
     # @param [Hash] opts the optional parameters
     # @return [FileUpload]
-    def create_embed_file_upload(legal_entity_application_id, create_file_upload_request, opts = {})
-      data, _status_code, _headers = create_embed_file_upload_with_http_info(legal_entity_application_id, create_file_upload_request, opts)
+    def create_embed_file_upload(create_file_upload_request, opts = {})
+      data, _status_code, _headers = create_embed_file_upload_with_http_info(create_file_upload_request, opts)
       data
     end
 
     # Create a file upload for the embedded application
     # Purpose must be &#x60;identity&#x60; or &#x60;business&#x60;. Returns upload instructions for the iframe to PUT the file. 
-    # @param legal_entity_application_id [String] 
     # @param create_file_upload_request [CreateFileUploadRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(FileUpload, Integer, Hash)>] FileUpload data, response status code and response headers
-    def create_embed_file_upload_with_http_info(legal_entity_application_id, create_file_upload_request, opts = {})
+    def create_embed_file_upload_with_http_info(create_file_upload_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FileUploadsApi.create_embed_file_upload ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling FileUploadsApi.create_embed_file_upload"
       end
       # verify the required parameter 'create_file_upload_request' is set
       if @api_client.config.client_side_validation && create_file_upload_request.nil?
         fail ArgumentError, "Missing the required parameter 'create_file_upload_request' when calling FileUploadsApi.create_embed_file_upload"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/file_uploads'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/file_uploads'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -288,34 +276,28 @@ module Amos
     end
 
     # Retrieve an onboarding file upload
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [FileDownload]
-    def get_embed_file_upload(legal_entity_application_id, id, opts = {})
-      data, _status_code, _headers = get_embed_file_upload_with_http_info(legal_entity_application_id, id, opts)
+    def get_embed_file_upload(id, opts = {})
+      data, _status_code, _headers = get_embed_file_upload_with_http_info(id, opts)
       data
     end
 
     # Retrieve an onboarding file upload
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(FileDownload, Integer, Hash)>] FileDownload data, response status code and response headers
-    def get_embed_file_upload_with_http_info(legal_entity_application_id, id, opts = {})
+    def get_embed_file_upload_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: FileUploadsApi.get_embed_file_upload ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling FileUploadsApi.get_embed_file_upload"
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling FileUploadsApi.get_embed_file_upload"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/file_uploads/{id}'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s)).sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/file_uploads/{id}'.sub('{id}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}

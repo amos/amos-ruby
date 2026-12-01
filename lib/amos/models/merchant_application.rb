@@ -87,6 +87,10 @@ module Amos
 
     attr_accessor :street_address2
 
+    attr_accessor :support_email
+
+    attr_accessor :support_phone
+
     attr_accessor :website_url
 
     attr_accessor :created_at
@@ -153,6 +157,8 @@ module Amos
         :'state_province' => :'state_province',
         :'street_address1' => :'street_address1',
         :'street_address2' => :'street_address2',
+        :'support_email' => :'support_email',
+        :'support_phone' => :'support_phone',
         :'website_url' => :'website_url',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at'
@@ -207,6 +213,8 @@ module Amos
         :'state_province' => :'String',
         :'street_address1' => :'String',
         :'street_address2' => :'String',
+        :'support_email' => :'String',
+        :'support_phone' => :'String',
         :'website_url' => :'String',
         :'created_at' => :'Time',
         :'updated_at' => :'Time'
@@ -379,6 +387,14 @@ module Amos
         self.street_address2 = attributes[:'street_address2']
       end
 
+      if attributes.key?(:'support_email')
+        self.support_email = attributes[:'support_email']
+      end
+
+      if attributes.key?(:'support_phone')
+        self.support_phone = attributes[:'support_phone']
+      end
+
       if attributes.key?(:'website_url')
         self.website_url = attributes[:'website_url']
       end
@@ -447,6 +463,8 @@ module Amos
           state_province == o.state_province &&
           street_address1 == o.street_address1 &&
           street_address2 == o.street_address2 &&
+          support_email == o.support_email &&
+          support_phone == o.support_phone &&
           website_url == o.website_url &&
           created_at == o.created_at &&
           updated_at == o.updated_at
@@ -461,7 +479,7 @@ module Amos
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, annual_transaction_volume, average_transaction_amount, business_category, business_description, city, country_code, customer_service_number, dba_name, echeck_billing_descriptor, echeck_company_name, echeck_enabled, external_account_id, hard_coded_billing_descriptor, has_accepted_credit_cards, legal_entity_application_id, max_daily_credits_amount, max_daily_debits_amount, max_monthly_credits_amount, max_monthly_debits_amount, max_single_debit_amount, max_transaction_amount, max_transaction_amount_reason, mcc, postal_code, primary_contact_email_address, primary_contact_first_name, primary_contact_last_name, primary_contact_phone, purchase_currency, settlement_currency, settlement_days, state_province, street_address1, street_address2, website_url, created_at, updated_at].hash
+      [id, annual_transaction_volume, average_transaction_amount, business_category, business_description, city, country_code, customer_service_number, dba_name, echeck_billing_descriptor, echeck_company_name, echeck_enabled, external_account_id, hard_coded_billing_descriptor, has_accepted_credit_cards, legal_entity_application_id, max_daily_credits_amount, max_daily_debits_amount, max_monthly_credits_amount, max_monthly_debits_amount, max_single_debit_amount, max_transaction_amount, max_transaction_amount_reason, mcc, postal_code, primary_contact_email_address, primary_contact_first_name, primary_contact_last_name, primary_contact_phone, purchase_currency, settlement_currency, settlement_days, state_province, street_address1, street_address2, support_email, support_phone, website_url, created_at, updated_at].hash
     end
 
     # Builds the object from hash

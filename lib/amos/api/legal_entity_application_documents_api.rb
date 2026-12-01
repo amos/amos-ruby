@@ -21,35 +21,29 @@ module Amos
     end
     # Create a document for the embedded application
     # Attaches an available file upload with purpose `identity` or `business` to the application. Dispute evidence cannot be attached with an onboarding token. 
-    # @param legal_entity_application_id [String] 
     # @param create_legal_entity_application_document_request [CreateLegalEntityApplicationDocumentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [LegalEntityApplicationDocument]
-    def create_embed_legal_entity_application_document(legal_entity_application_id, create_legal_entity_application_document_request, opts = {})
-      data, _status_code, _headers = create_embed_legal_entity_application_document_with_http_info(legal_entity_application_id, create_legal_entity_application_document_request, opts)
+    def create_embed_legal_entity_application_document(create_legal_entity_application_document_request, opts = {})
+      data, _status_code, _headers = create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request, opts)
       data
     end
 
     # Create a document for the embedded application
     # Attaches an available file upload with purpose &#x60;identity&#x60; or &#x60;business&#x60; to the application. Dispute evidence cannot be attached with an onboarding token. 
-    # @param legal_entity_application_id [String] 
     # @param create_legal_entity_application_document_request [CreateLegalEntityApplicationDocumentRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(LegalEntityApplicationDocument, Integer, Hash)>] LegalEntityApplicationDocument data, response status code and response headers
-    def create_embed_legal_entity_application_document_with_http_info(legal_entity_application_id, create_legal_entity_application_document_request, opts = {})
+    def create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LegalEntityApplicationDocumentsApi.create_embed_legal_entity_application_document ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling LegalEntityApplicationDocumentsApi.create_embed_legal_entity_application_document"
       end
       # verify the required parameter 'create_legal_entity_application_document_request' is set
       if @api_client.config.client_side_validation && create_legal_entity_application_document_request.nil?
         fail ArgumentError, "Missing the required parameter 'create_legal_entity_application_document_request' when calling LegalEntityApplicationDocumentsApi.create_embed_legal_entity_application_document"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/documents'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/legal_entity_application_documents'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -160,32 +154,26 @@ module Amos
     end
 
     # List documents for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page The page of results to retrieve.
     # @option opts [Integer] :per_page Number of results per page.
     # @return [ListEmbedLegalEntityApplicationDocuments]
-    def list_embed_legal_entity_application_documents(legal_entity_application_id, opts = {})
-      data, _status_code, _headers = list_embed_legal_entity_application_documents_with_http_info(legal_entity_application_id, opts)
+    def list_embed_legal_entity_application_documents(opts = {})
+      data, _status_code, _headers = list_embed_legal_entity_application_documents_with_http_info(opts)
       data
     end
 
     # List documents for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page The page of results to retrieve.
     # @option opts [Integer] :per_page Number of results per page.
     # @return [Array<(ListEmbedLegalEntityApplicationDocuments, Integer, Hash)>] ListEmbedLegalEntityApplicationDocuments data, response status code and response headers
-    def list_embed_legal_entity_application_documents_with_http_info(legal_entity_application_id, opts = {})
+    def list_embed_legal_entity_application_documents_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LegalEntityApplicationDocumentsApi.list_embed_legal_entity_application_documents ...'
       end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling LegalEntityApplicationDocumentsApi.list_embed_legal_entity_application_documents"
-      end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/documents'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/legal_entity_application_documents'
 
       # query parameters
       query_params = opts[:query_params] || {}

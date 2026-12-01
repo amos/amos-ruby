@@ -39,6 +39,8 @@
 | **state_province** | **String** |  | [optional] |
 | **street_address1** | **String** |  | [optional] |
 | **street_address2** | **String** |  | [optional] |
+| **support_email** | **String** |  | [optional] |
+| **support_phone** | **String** |  | [optional] |
 | **website_url** | **String** |  | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
@@ -84,6 +86,8 @@ instance = Amos::MerchantApplication.new(
   state_province: null,
   street_address1: null,
   street_address2: null,
+  support_email: null,
+  support_phone: null,
   website_url: null,
   created_at: null,
   updated_at: null

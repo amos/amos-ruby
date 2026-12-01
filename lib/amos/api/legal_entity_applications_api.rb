@@ -212,28 +212,22 @@ module Amos
     end
 
     # Retrieve the legal entity application for an embed token
-    # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [LegalEntityApplication]
-    def get_embed_legal_entity_application(id, opts = {})
-      data, _status_code, _headers = get_embed_legal_entity_application_with_http_info(id, opts)
+    def get_embed_legal_entity_application(opts = {})
+      data, _status_code, _headers = get_embed_legal_entity_application_with_http_info(opts)
       data
     end
 
     # Retrieve the legal entity application for an embed token
-    # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(LegalEntityApplication, Integer, Hash)>] LegalEntityApplication data, response status code and response headers
-    def get_embed_legal_entity_application_with_http_info(id, opts = {})
+    def get_embed_legal_entity_application_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LegalEntityApplicationsApi.get_embed_legal_entity_application ...'
       end
-      # verify the required parameter 'id' is set
-      if @api_client.config.client_side_validation && id.nil?
-        fail ArgumentError, "Missing the required parameter 'id' when calling LegalEntityApplicationsApi.get_embed_legal_entity_application"
-      end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{id}'.sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/legal_entity_application'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -396,35 +390,29 @@ module Amos
 
     # Update a pending or needs-information legal entity application
     # Saves the application. When its requirements and principals are ready and at least one principal has verified their email and identity, the application moves to submitted. Otherwise it stays where it is.
-    # @param id [String] 
     # @param update_legal_entity_application_request [UpdateLegalEntityApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [LegalEntityApplication]
-    def update_embed_legal_entity_application(id, update_legal_entity_application_request, opts = {})
-      data, _status_code, _headers = update_embed_legal_entity_application_with_http_info(id, update_legal_entity_application_request, opts)
+    def update_embed_legal_entity_application(update_legal_entity_application_request, opts = {})
+      data, _status_code, _headers = update_embed_legal_entity_application_with_http_info(update_legal_entity_application_request, opts)
       data
     end
 
     # Update a pending or needs-information legal entity application
     # Saves the application. When its requirements and principals are ready and at least one principal has verified their email and identity, the application moves to submitted. Otherwise it stays where it is.
-    # @param id [String] 
     # @param update_legal_entity_application_request [UpdateLegalEntityApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(LegalEntityApplication, Integer, Hash)>] LegalEntityApplication data, response status code and response headers
-    def update_embed_legal_entity_application_with_http_info(id, update_legal_entity_application_request, opts = {})
+    def update_embed_legal_entity_application_with_http_info(update_legal_entity_application_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LegalEntityApplicationsApi.update_embed_legal_entity_application ...'
-      end
-      # verify the required parameter 'id' is set
-      if @api_client.config.client_side_validation && id.nil?
-        fail ArgumentError, "Missing the required parameter 'id' when calling LegalEntityApplicationsApi.update_embed_legal_entity_application"
       end
       # verify the required parameter 'update_legal_entity_application_request' is set
       if @api_client.config.client_side_validation && update_legal_entity_application_request.nil?
         fail ArgumentError, "Missing the required parameter 'update_legal_entity_application_request' when calling LegalEntityApplicationsApi.update_embed_legal_entity_application"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{id}'.sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/legal_entity_application'
 
       # query parameters
       query_params = opts[:query_params] || {}

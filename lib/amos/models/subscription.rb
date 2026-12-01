@@ -279,7 +279,7 @@ module Amos
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      state_validator = EnumAttributeValidator.new('String', ["active", "paused", "past_due", "cancelled"])
+      state_validator = EnumAttributeValidator.new('String', ["active", "pending_cancellation", "paused", "past_due", "cancelled"])
       return false unless state_validator.valid?(@state)
       true
     end
@@ -287,7 +287,7 @@ module Amos
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["active", "paused", "past_due", "cancelled"])
+      validator = EnumAttributeValidator.new('String', ["active", "pending_cancellation", "paused", "past_due", "cancelled"])
       unless validator.valid?(state)
         fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
       end

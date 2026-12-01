@@ -21,35 +21,29 @@ module Amos
     end
     # Create a merchant application for the embedded application
     # Creates the merchant profile on the application in the embed token. Does not open an additional merchant on an already approved legal entity. The settlement account is linked separately, on the flat external bank account intent and external account routes, by sending merchant_application_id. Plaid marks the account verified. Account and routing numbers do not. 
-    # @param legal_entity_application_id [String] 
     # @param create_merchant_application_request [CreateMerchantApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [MerchantApplication]
-    def create_embed_merchant_application(legal_entity_application_id, create_merchant_application_request, opts = {})
-      data, _status_code, _headers = create_embed_merchant_application_with_http_info(legal_entity_application_id, create_merchant_application_request, opts)
+    def create_embed_merchant_application(create_merchant_application_request, opts = {})
+      data, _status_code, _headers = create_embed_merchant_application_with_http_info(create_merchant_application_request, opts)
       data
     end
 
     # Create a merchant application for the embedded application
     # Creates the merchant profile on the application in the embed token. Does not open an additional merchant on an already approved legal entity. The settlement account is linked separately, on the flat external bank account intent and external account routes, by sending merchant_application_id. Plaid marks the account verified. Account and routing numbers do not. 
-    # @param legal_entity_application_id [String] 
     # @param create_merchant_application_request [CreateMerchantApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(MerchantApplication, Integer, Hash)>] MerchantApplication data, response status code and response headers
-    def create_embed_merchant_application_with_http_info(legal_entity_application_id, create_merchant_application_request, opts = {})
+    def create_embed_merchant_application_with_http_info(create_merchant_application_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MerchantApplicationsApi.create_embed_merchant_application ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling MerchantApplicationsApi.create_embed_merchant_application"
       end
       # verify the required parameter 'create_merchant_application_request' is set
       if @api_client.config.client_side_validation && create_merchant_application_request.nil?
         fail ArgumentError, "Missing the required parameter 'create_merchant_application_request' when calling MerchantApplicationsApi.create_embed_merchant_application"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/merchant_applications'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -160,34 +154,28 @@ module Amos
     end
 
     # Retrieve a merchant application for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [MerchantApplication]
-    def get_embed_merchant_application(legal_entity_application_id, id, opts = {})
-      data, _status_code, _headers = get_embed_merchant_application_with_http_info(legal_entity_application_id, id, opts)
+    def get_embed_merchant_application(id, opts = {})
+      data, _status_code, _headers = get_embed_merchant_application_with_http_info(id, opts)
       data
     end
 
     # Retrieve a merchant application for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(MerchantApplication, Integer, Hash)>] MerchantApplication data, response status code and response headers
-    def get_embed_merchant_application_with_http_info(legal_entity_application_id, id, opts = {})
+    def get_embed_merchant_application_with_http_info(id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MerchantApplicationsApi.get_embed_merchant_application ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling MerchantApplicationsApi.get_embed_merchant_application"
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
         fail ArgumentError, "Missing the required parameter 'id' when calling MerchantApplicationsApi.get_embed_merchant_application"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications/{id}'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s)).sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/merchant_applications/{id}'.sub('{id}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -288,32 +276,26 @@ module Amos
     end
 
     # List merchant applications for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page The page of results to retrieve.
     # @option opts [Integer] :per_page Number of results per page.
     # @return [ListEmbedMerchantApplications]
-    def list_embed_merchant_applications(legal_entity_application_id, opts = {})
-      data, _status_code, _headers = list_embed_merchant_applications_with_http_info(legal_entity_application_id, opts)
+    def list_embed_merchant_applications(opts = {})
+      data, _status_code, _headers = list_embed_merchant_applications_with_http_info(opts)
       data
     end
 
     # List merchant applications for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page The page of results to retrieve.
     # @option opts [Integer] :per_page Number of results per page.
     # @return [Array<(ListEmbedMerchantApplications, Integer, Hash)>] ListEmbedMerchantApplications data, response status code and response headers
-    def list_embed_merchant_applications_with_http_info(legal_entity_application_id, opts = {})
+    def list_embed_merchant_applications_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MerchantApplicationsApi.list_embed_merchant_applications ...'
       end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling MerchantApplicationsApi.list_embed_merchant_applications"
-      end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s))
+      local_var_path = '/embed/merchant_applications'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -355,29 +337,23 @@ module Amos
     end
 
     # Update a merchant application for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param update_merchant_application_request [UpdateMerchantApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [MerchantApplication]
-    def update_embed_merchant_application(legal_entity_application_id, id, update_merchant_application_request, opts = {})
-      data, _status_code, _headers = update_embed_merchant_application_with_http_info(legal_entity_application_id, id, update_merchant_application_request, opts)
+    def update_embed_merchant_application(id, update_merchant_application_request, opts = {})
+      data, _status_code, _headers = update_embed_merchant_application_with_http_info(id, update_merchant_application_request, opts)
       data
     end
 
     # Update a merchant application for the embedded application
-    # @param legal_entity_application_id [String] 
     # @param id [String] 
     # @param update_merchant_application_request [UpdateMerchantApplicationRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(MerchantApplication, Integer, Hash)>] MerchantApplication data, response status code and response headers
-    def update_embed_merchant_application_with_http_info(legal_entity_application_id, id, update_merchant_application_request, opts = {})
+    def update_embed_merchant_application_with_http_info(id, update_merchant_application_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: MerchantApplicationsApi.update_embed_merchant_application ...'
-      end
-      # verify the required parameter 'legal_entity_application_id' is set
-      if @api_client.config.client_side_validation && legal_entity_application_id.nil?
-        fail ArgumentError, "Missing the required parameter 'legal_entity_application_id' when calling MerchantApplicationsApi.update_embed_merchant_application"
       end
       # verify the required parameter 'id' is set
       if @api_client.config.client_side_validation && id.nil?
@@ -388,7 +364,7 @@ module Amos
         fail ArgumentError, "Missing the required parameter 'update_merchant_application_request' when calling MerchantApplicationsApi.update_embed_merchant_application"
       end
       # resource path
-      local_var_path = '/embed/legal_entity_applications/{legal_entity_application_id}/merchant_applications/{id}'.sub('{legal_entity_application_id}', CGI.escape(legal_entity_application_id.to_s)).sub('{id}', CGI.escape(id.to_s))
+      local_var_path = '/embed/merchant_applications/{id}'.sub('{id}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}

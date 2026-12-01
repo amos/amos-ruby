@@ -29,13 +29,15 @@
 | **primary_contact_first_name** | **String** |  | [optional] |
 | **primary_contact_last_name** | **String** |  | [optional] |
 | **primary_contact_phone** | **String** |  | [optional] |
-| **provisional_expires_at** | **Time** | Set while the merchant is provisionally approved. Cleared on full approval. | [optional] |
+| **provisional_expires_at** | **Time** | Set while the merchant is provisionally approved. Cleared on full approval.  | [optional] |
 | **purchase_currency** | **String** |  | [optional] |
 | **settlement_currency** | **String** |  | [optional] |
 | **state_province** | **String** |  | [optional] |
 | **street_address1** | **String** |  | [optional] |
 | **street_address2** | **String** |  | [optional] |
 | **sub_merchant_id** | **String** |  | [optional] |
+| **support_email** | **String** |  | [optional] |
+| **support_phone** | **String** |  | [optional] |
 | **website_url** | **String** |  | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
@@ -78,6 +80,8 @@ instance = Amos::Merchant.new(
   street_address1: null,
   street_address2: null,
   sub_merchant_id: null,
+  support_email: null,
+  support_phone: null,
   website_url: null,
   created_at: null,
   updated_at: null

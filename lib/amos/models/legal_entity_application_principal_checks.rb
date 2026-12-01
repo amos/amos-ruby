@@ -17,12 +17,15 @@ module Amos
   class LegalEntityApplicationPrincipalChecks < ApiModelBase
     attr_accessor :email
 
+    attr_accessor :phone
+
     attr_accessor :identity
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'email' => :'email',
+        :'phone' => :'phone',
         :'identity' => :'identity'
       }
     end
@@ -41,6 +44,7 @@ module Amos
     def self.openapi_types
       {
         :'email' => :'LegalEntityApplicationPrincipalChecksEmail',
+        :'phone' => :'LegalEntityApplicationPrincipalChecksEmail',
         :'identity' => :'LegalEntityApplicationPrincipalChecksEmail'
       }
     end
@@ -74,6 +78,10 @@ module Amos
         self.email = attributes[:'email']
       end
 
+      if attributes.key?(:'phone')
+        self.phone = attributes[:'phone']
+      end
+
       if attributes.key?(:'identity')
         self.identity = attributes[:'identity']
       end
@@ -100,6 +108,7 @@ module Amos
       return true if self.equal?(o)
       self.class == o.class &&
           email == o.email &&
+          phone == o.phone &&
           identity == o.identity
     end
 
@@ -112,7 +121,7 @@ module Amos
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [email, identity].hash
+      [email, phone, identity].hash
     end
 
     # Builds the object from hash

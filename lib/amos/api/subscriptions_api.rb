@@ -231,6 +231,10 @@ module Amos
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SubscriptionsApi.list_subscriptions ...'
       end
+      allowable_values = ["active", "pending_cancellation", "paused", "past_due", "cancelled"]
+      if @api_client.config.client_side_validation && opts[:'state'] && !allowable_values.include?(opts[:'state'])
+        fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/subscriptions'
 

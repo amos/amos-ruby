@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module Amos
-  # Short-lived Plaid Link token for Identity Verification. Initialize Plaid Link with `link_token`. When the template includes Selfie Check, Link uses the device camera (or a QR handoff from desktop) to capture a live face. Link's onSuccess `metadata.link_session_id` is the `session_id` to record.
+  # Short-lived Plaid Link token for Identity Verification. Initialize Plaid Link with `link_token`. When the template includes Selfie Check, Link uses the device camera (or a QR handoff from desktop) to capture a live face. Link's onSuccess `metadata.link_session_id` is the `session_id` to record. 
   class IdentityVerificationLinkToken < ApiModelBase
     # Short-lived Plaid Link token used to open Link.
     attr_accessor :link_token
