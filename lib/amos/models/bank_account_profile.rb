@@ -15,7 +15,7 @@ require 'time'
 
 module Amos
   class BankAccountProfile < ApiModelBase
-    # Account holder name. Letters, spaces, hyphens, apostrophes, and periods only. 
+    # Name of the account holder. A blank name is stored as ACCOUNT HOLDER. Digits and punctuation are allowed. 
     attr_accessor :account_holder_name
 
     attr_accessor :account_holder_type
@@ -33,12 +33,34 @@ module Amos
 
     attr_accessor :state
 
-    # True when the bank account was verified via Plaid Auth.
+    # True when the account has Plaid item and account ids. An account created from an account and routing number is false, including when the client sends Plaid ids. 
     attr_accessor :verified
 
     attr_accessor :created_at
 
     attr_accessor :updated_at
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -182,7 +204,43 @@ module Amos
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      account_holder_type_validator = EnumAttributeValidator.new('String', ["business", "personal"])
+      return false unless account_holder_type_validator.valid?(@account_holder_type)
+      account_type_validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      return false unless account_type_validator.valid?(@account_type)
+      state_validator = EnumAttributeValidator.new('String', ["new", "prepared", "active", "blocked", "failed", "inactive"])
+      return false unless state_validator.valid?(@state)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_holder_type Object to be assigned
+    def account_holder_type=(account_holder_type)
+      validator = EnumAttributeValidator.new('String', ["business", "personal"])
+      unless validator.valid?(account_holder_type)
+        fail ArgumentError, "invalid value for \"account_holder_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_holder_type = account_holder_type
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_type Object to be assigned
+    def account_type=(account_type)
+      validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      unless validator.valid?(account_type)
+        fail ArgumentError, "invalid value for \"account_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_type = account_type
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] state Object to be assigned
+    def state=(state)
+      validator = EnumAttributeValidator.new('String', ["new", "prepared", "active", "blocked", "failed", "inactive"])
+      unless validator.valid?(state)
+        fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
+      end
+      @state = state
     end
 
     # Checks equality by comparing each attribute.

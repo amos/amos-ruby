@@ -15,7 +15,7 @@ require 'time'
 
 module Amos
   class BankAccountProfileInput < ApiModelBase
-    # Account holder name. Letters, spaces, hyphens, apostrophes, and periods only. 
+    # Name of the account holder. A blank name is stored as ACCOUNT HOLDER. Digits and punctuation are allowed. 
     attr_accessor :account_holder_name
 
     attr_accessor :account_holder_type
@@ -24,13 +24,36 @@ module Amos
 
     attr_accessor :bank_name
 
-    attr_accessor :currency
+    # Last four digits of the account number. When omitted, they are taken from account_number. Must be four digits when sent. 
+    attr_accessor :last4
 
     # Bank account number. Stored encrypted at rest and not returned in API responses. 
     attr_accessor :account_number
 
     # ABA routing number. A nine-digit value must pass the ABA checksum. 
     attr_accessor :routing_number
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -39,7 +62,7 @@ module Amos
         :'account_holder_type' => :'account_holder_type',
         :'account_type' => :'account_type',
         :'bank_name' => :'bank_name',
-        :'currency' => :'currency',
+        :'last4' => :'last4',
         :'account_number' => :'account_number',
         :'routing_number' => :'routing_number'
       }
@@ -62,7 +85,7 @@ module Amos
         :'account_holder_type' => :'String',
         :'account_type' => :'String',
         :'bank_name' => :'String',
-        :'currency' => :'String',
+        :'last4' => :'String',
         :'account_number' => :'String',
         :'routing_number' => :'String'
       }
@@ -119,8 +142,8 @@ module Amos
         self.bank_name = attributes[:'bank_name']
       end
 
-      if attributes.key?(:'currency')
-        self.currency = attributes[:'currency']
+      if attributes.key?(:'last4')
+        self.last4 = attributes[:'last4']
       end
 
       if attributes.key?(:'account_number')
@@ -144,7 +167,31 @@ module Amos
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      account_holder_type_validator = EnumAttributeValidator.new('String', ["business", "personal"])
+      return false unless account_holder_type_validator.valid?(@account_holder_type)
+      account_type_validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      return false unless account_type_validator.valid?(@account_type)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_holder_type Object to be assigned
+    def account_holder_type=(account_holder_type)
+      validator = EnumAttributeValidator.new('String', ["business", "personal"])
+      unless validator.valid?(account_holder_type)
+        fail ArgumentError, "invalid value for \"account_holder_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_holder_type = account_holder_type
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] account_type Object to be assigned
+    def account_type=(account_type)
+      validator = EnumAttributeValidator.new('String', ["checking", "savings"])
+      unless validator.valid?(account_type)
+        fail ArgumentError, "invalid value for \"account_type\", must be one of #{validator.allowable_values}."
+      end
+      @account_type = account_type
     end
 
     # Checks equality by comparing each attribute.
@@ -156,7 +203,7 @@ module Amos
           account_holder_type == o.account_holder_type &&
           account_type == o.account_type &&
           bank_name == o.bank_name &&
-          currency == o.currency &&
+          last4 == o.last4 &&
           account_number == o.account_number &&
           routing_number == o.routing_number
     end
@@ -170,7 +217,7 @@ module Amos
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [account_holder_name, account_holder_type, account_type, bank_name, currency, account_number, routing_number].hash
+      [account_holder_name, account_holder_type, account_type, bank_name, last4, account_number, routing_number].hash
     end
 
     # Builds the object from hash

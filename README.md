@@ -108,6 +108,12 @@ Class | Method | HTTP request | Description
 *Amos::ExternalAccountsApi* | [**create_external_account**](docs/ExternalAccountsApi.md#create_external_account) | **POST** /external_accounts | Create an external account
 *Amos::ExternalAccountsApi* | [**get_external_account**](docs/ExternalAccountsApi.md#get_external_account) | **GET** /external_accounts/{id} | Retrieve an external account by ID
 *Amos::ExternalAccountsApi* | [**list_external_accounts**](docs/ExternalAccountsApi.md#list_external_accounts) | **GET** /external_accounts | List all external accounts
+*Amos::ExternalBankAccountIntentsApi* | [**cancel_external_bank_account_intent**](docs/ExternalBankAccountIntentsApi.md#cancel_external_bank_account_intent) | **POST** /external_bank_account_intents/{id}/cancel | Cancel an external bank account intent
+*Amos::ExternalBankAccountIntentsApi* | [**create_external_bank_account_intent**](docs/ExternalBankAccountIntentsApi.md#create_external_bank_account_intent) | **POST** /external_bank_account_intents | Create an external bank account intent
+*Amos::ExternalBankAccountIntentsApi* | [**create_external_bank_account_intent_embed_token**](docs/ExternalBankAccountIntentsApi.md#create_external_bank_account_intent_embed_token) | **POST** /external_bank_account_intents/{id}/embed_token | Mint an embed token for an external bank account intent
+*Amos::ExternalBankAccountIntentsApi* | [**create_external_bank_account_intent_link_token**](docs/ExternalBankAccountIntentsApi.md#create_external_bank_account_intent_link_token) | **POST** /external_bank_account_intents/{id}/link_token | Create a Plaid Link token for an external bank account intent
+*Amos::ExternalBankAccountIntentsApi* | [**get_external_bank_account_intent**](docs/ExternalBankAccountIntentsApi.md#get_external_bank_account_intent) | **GET** /external_bank_account_intents/{id} | Retrieve an external bank account intent by ID
+*Amos::ExternalBankAccountIntentsApi* | [**list_external_bank_account_intents**](docs/ExternalBankAccountIntentsApi.md#list_external_bank_account_intents) | **GET** /external_bank_account_intents | List external bank account intents
 *Amos::FileUploadsApi* | [**complete_embed_file_upload**](docs/FileUploadsApi.md#complete_embed_file_upload) | **POST** /embed/file_uploads/{id}/complete | Complete an onboarding file upload
 *Amos::FileUploadsApi* | [**complete_file_upload**](docs/FileUploadsApi.md#complete_file_upload) | **POST** /file_uploads/{id}/complete | Complete a file upload
 *Amos::FileUploadsApi* | [**create_embed_file_upload**](docs/FileUploadsApi.md#create_embed_file_upload) | **POST** /embed/file_uploads | Create a file upload for the embedded application
@@ -283,6 +289,8 @@ Class | Method | HTTP request | Description
  - [Amos::CreateDunningConfigurationRequest](docs/CreateDunningConfigurationRequest.md)
  - [Amos::CreateExternalAccountInput](docs/CreateExternalAccountInput.md)
  - [Amos::CreateExternalAccountRequest](docs/CreateExternalAccountRequest.md)
+ - [Amos::CreateExternalBankAccountIntentInput](docs/CreateExternalBankAccountIntentInput.md)
+ - [Amos::CreateExternalBankAccountIntentRequest](docs/CreateExternalBankAccountIntentRequest.md)
  - [Amos::CreateFileUploadInput](docs/CreateFileUploadInput.md)
  - [Amos::CreateFileUploadRequest](docs/CreateFileUploadRequest.md)
  - [Amos::CreateLegalEntityApplicationDocumentInput](docs/CreateLegalEntityApplicationDocumentInput.md)
@@ -335,6 +343,9 @@ Class | Method | HTTP request | Description
  - [Amos::EmbedTokenJwt](docs/EmbedTokenJwt.md)
  - [Amos::Error](docs/Error.md)
  - [Amos::ExternalAccount](docs/ExternalAccount.md)
+ - [Amos::ExternalBankAccountIntent](docs/ExternalBankAccountIntent.md)
+ - [Amos::ExternalBankAccountIntentLinkToken](docs/ExternalBankAccountIntentLinkToken.md)
+ - [Amos::ExternalBankAccountIntentStateType](docs/ExternalBankAccountIntentStateType.md)
  - [Amos::FileDownload](docs/FileDownload.md)
  - [Amos::FileDownloadConfiguration](docs/FileDownloadConfiguration.md)
  - [Amos::FileUpload](docs/FileUpload.md)
@@ -368,6 +379,7 @@ Class | Method | HTTP request | Description
  - [Amos::ListEmbedLegalEntityApplicationPrincipals](docs/ListEmbedLegalEntityApplicationPrincipals.md)
  - [Amos::ListEmbedMerchantApplications](docs/ListEmbedMerchantApplications.md)
  - [Amos::ListExternalAccounts](docs/ListExternalAccounts.md)
+ - [Amos::ListExternalBankAccountIntents](docs/ListExternalBankAccountIntents.md)
  - [Amos::ListLegalEntities](docs/ListLegalEntities.md)
  - [Amos::ListLegalEntityApplicationDocuments](docs/ListLegalEntityApplicationDocuments.md)
  - [Amos::ListLegalEntityPrincipals](docs/ListLegalEntityPrincipals.md)
