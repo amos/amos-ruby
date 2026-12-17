@@ -171,6 +171,16 @@ module Amos
       ])
     end
 
+    # Returns attribute type mapping
+    def self.acceptable_openapi_types
+      openapi_types
+    end
+
+    # Returns the nullable attributes
+    def self.acceptable_openapi_nullable
+      openapi_nullable
+    end
+
     # List of class defined in allOf (OpenAPI v3)
     def self.openapi_all_of
       [
