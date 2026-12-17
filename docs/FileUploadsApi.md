@@ -1,6 +1,6 @@
 # Amos::FileUploadsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -14,7 +14,7 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 
 ## complete_embed_file_upload
 
-> <FileDownload> complete_embed_file_upload(id)
+> <FileDownload> complete_embed_file_upload(id, opts)
 
 Complete an onboarding file upload
 
@@ -33,10 +33,13 @@ end
 
 api_instance = Amos::FileUploadsApi.new
 id = 'id_example' # String | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Complete an onboarding file upload
-  result = api_instance.complete_embed_file_upload(id)
+  result = api_instance.complete_embed_file_upload(id, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling FileUploadsApi->complete_embed_file_upload: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<FileDownload>, Integer, Hash)> complete_embed_file_upload_with_http_info(id)
+> <Array(<FileDownload>, Integer, Hash)> complete_embed_file_upload_with_http_info(id, opts)
 
 ```ruby
 begin
   # Complete an onboarding file upload
-  data, status_code, headers = api_instance.complete_embed_file_upload_with_http_info(id)
+  data, status_code, headers = api_instance.complete_embed_file_upload_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <FileDownload>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 
@@ -155,7 +159,7 @@ end
 
 ## create_embed_file_upload
 
-> <FileUpload> create_embed_file_upload(create_file_upload_request)
+> <FileUpload> create_embed_file_upload(create_file_upload_request, opts)
 
 Create a file upload for the embedded application
 
@@ -176,10 +180,13 @@ end
 
 api_instance = Amos::FileUploadsApi.new
 create_file_upload_request = Amos::CreateFileUploadRequest.new({file: Amos::CreateFileUploadInput.new({content_type: 'content_type_example', file_name: 'file_name_example', purpose: 'purpose_example'})}) # CreateFileUploadRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Create a file upload for the embedded application
-  result = api_instance.create_embed_file_upload(create_file_upload_request)
+  result = api_instance.create_embed_file_upload(create_file_upload_request, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling FileUploadsApi->create_embed_file_upload: #{e}"
@@ -190,12 +197,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<FileUpload>, Integer, Hash)> create_embed_file_upload_with_http_info(create_file_upload_request)
+> <Array(<FileUpload>, Integer, Hash)> create_embed_file_upload_with_http_info(create_file_upload_request, opts)
 
 ```ruby
 begin
   # Create a file upload for the embedded application
-  data, status_code, headers = api_instance.create_embed_file_upload_with_http_info(create_file_upload_request)
+  data, status_code, headers = api_instance.create_embed_file_upload_with_http_info(create_file_upload_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <FileUpload>
@@ -209,6 +216,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_file_upload_request** | [**CreateFileUploadRequest**](CreateFileUploadRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 
@@ -302,6 +310,8 @@ end
 
 Retrieve an onboarding file upload
 
+Returns download information only when the file upload is `available`.
+
 ### Examples
 
 ```ruby
@@ -370,6 +380,8 @@ end
 > <FileDownload> get_file_upload(id)
 
 Retrieve a file upload by ID
+
+Returns download information only when the file upload is `available`.
 
 ### Examples
 

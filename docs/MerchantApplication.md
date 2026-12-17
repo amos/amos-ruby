@@ -5,9 +5,9 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
-| **annual_transaction_volume** | [**AnnualTransactionVolume**](AnnualTransactionVolume.md) |  | [optional] |
-| **average_transaction_amount** | [**AverageTransactionAmount**](AverageTransactionAmount.md) |  | [optional] |
-| **business_category** | [**MerchantBusinessCategoryType**](MerchantBusinessCategoryType.md) |  | [optional] |
+| **annual_transaction_volume** | [**MerchantApplicationAnnualTransactionVolume**](MerchantApplicationAnnualTransactionVolume.md) |  | [optional] |
+| **average_transaction_amount** | [**MerchantApplicationAverageTransactionAmount**](MerchantApplicationAverageTransactionAmount.md) |  | [optional] |
+| **business_category** | [**MerchantApplicationBusinessCategory**](MerchantApplicationBusinessCategory.md) |  | [optional] |
 | **business_description** | **String** |  | [optional] |
 | **city** | **String** |  | [optional] |
 | **country_code** | **String** |  | [optional] |
@@ -15,7 +15,7 @@
 | **dba_name** | **String** |  | [optional] |
 | **echeck_billing_descriptor** | **String** |  | [optional] |
 | **echeck_company_name** | **String** |  | [optional] |
-| **echeck_enabled** | **String** |  | [optional] |
+| **echeck_enabled** | **Boolean** |  | [optional] |
 | **external_account_id** | **String** | Bank account linked for this merchant application. Absent until the embedded connect succeeds.  | [optional] |
 | **hard_coded_billing_descriptor** | **String** |  | [optional] |
 | **has_accepted_credit_cards** | **Boolean** |  | [optional] |

@@ -9,7 +9,7 @@
 | **organization_id** | **String** |  | [optional] |
 | **legal_entity_id** | **String** |  | [optional] |
 | **allowed_payment_methods** | [**Array&lt;AllowedPaymentMethod&gt;**](AllowedPaymentMethod.md) |  | [optional] |
-| **business_category** | [**MerchantBusinessCategoryType**](MerchantBusinessCategoryType.md) |  | [optional] |
+| **business_category** | [**MerchantBusinessCategoryResponse**](MerchantBusinessCategoryResponse.md) |  | [optional] |
 | **business_description** | **String** |  | [optional] |
 | **city** | **String** |  | [optional] |
 | **country_code** | **String** |  | [optional] |
@@ -29,7 +29,7 @@
 | **primary_contact_first_name** | **String** |  | [optional] |
 | **primary_contact_last_name** | **String** |  | [optional] |
 | **primary_contact_phone** | **String** |  | [optional] |
-| **provisional_expires_at** | **Time** | Set while the merchant is provisionally approved. Cleared on full approval.  | [optional] |
+| **provisional_expires_at** | **String** | Set while the merchant is provisionally approved. Cleared on full approval. Serialized as YYYY-MM-DD HH:MM:SS UTC.  | [optional] |
 | **purchase_currency** | **String** |  | [optional] |
 | **settlement_currency** | **String** |  | [optional] |
 | **state_province** | **String** |  | [optional] |
@@ -73,7 +73,7 @@ instance = Amos::Merchant.new(
   primary_contact_first_name: null,
   primary_contact_last_name: null,
   primary_contact_phone: null,
-  provisional_expires_at: null,
+  provisional_expires_at: 2026-12-01 03:04:05 UTC,
   purchase_currency: null,
   settlement_currency: null,
   state_province: null,

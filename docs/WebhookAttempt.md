@@ -7,7 +7,7 @@
 | **id** | **String** |  | [optional] |
 | **webhook_request_id** | **String** |  | [optional] |
 | **error_message** | **String** |  | [optional] |
-| **response_body** | **Object** |  | [optional] |
+| **response_body** | **Object** | The stored JSON response from the destination, or null if unavailable. | [optional] |
 | **status_code** | **Integer** |  | [optional] |
 | **success** | **Boolean** |  | [optional] |
 | **created_at** | **Time** |  | [optional] |

@@ -4,7 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **verification** | **Boolean** | When true, this surface collects bank account verification (Plaid) for ACH at or above the merchant ACH threshold. When omitted or false, verification is off. Only supported on render templates.  | [optional] |
+| **moto** | **Boolean** |  | [optional] |
+| **verification** | **Boolean** |  | [optional] |
 
 ## Example
 
@@ -12,6 +13,7 @@
 require 'amos'
 
 instance = Amos::AllowedBankAccountPaymentMethodOptions.new(
+  moto: null,
   verification: null
 )
 ```

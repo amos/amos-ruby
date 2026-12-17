@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** |  |  |
 | **description** | **String** |  |  |
-| **active** | **Boolean** |  | [optional] |
+| **active** | **Boolean** | Ignored on create. Products are created active. | [optional] |
 | **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
 
 ## Example

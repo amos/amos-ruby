@@ -1,6 +1,6 @@
 # Amos::WebhookEndpointsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -89,6 +89,8 @@ end
 
 Delete a webhook endpoint by ID
 
+An endpoint with existing webhook requests cannot be deleted.
+
 ### Examples
 
 ```ruby
@@ -151,7 +153,7 @@ nil (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 
 
 ## get_webhook_endpoint

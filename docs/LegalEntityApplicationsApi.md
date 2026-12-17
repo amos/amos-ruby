@@ -1,6 +1,6 @@
 # Amos::LegalEntityApplicationsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -10,7 +10,7 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 | [**get_embed_legal_entity_application**](LegalEntityApplicationsApi.md#get_embed_legal_entity_application) | **GET** /embed/legal_entity_application | Retrieve the legal entity application for an embed token |
 | [**get_legal_entity_application**](LegalEntityApplicationsApi.md#get_legal_entity_application) | **GET** /legal_entity_applications/{id} | Retrieve a legal entity application by ID |
 | [**submit_legal_entity_application**](LegalEntityApplicationsApi.md#submit_legal_entity_application) | **POST** /legal_entity_applications/{id}/submit | Submit a legal entity application |
-| [**update_embed_legal_entity_application**](LegalEntityApplicationsApi.md#update_embed_legal_entity_application) | **PUT** /embed/legal_entity_application | Update a pending or needs-information legal entity application |
+| [**update_embed_legal_entity_application**](LegalEntityApplicationsApi.md#update_embed_legal_entity_application) | **PUT** /embed/legal_entity_application | Update an editable legal entity application |
 | [**update_legal_entity_application**](LegalEntityApplicationsApi.md#update_legal_entity_application) | **PUT** /legal_entity_applications/{id} | Update a pending legal entity application |
 
 
@@ -20,7 +20,7 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 
 Approve a legal entity application
 
-Approves a submitted application and creates the legal entity, merchants, accounts, and principals. This legacy route does not require verified principal emails. 
+Approves a submitted application and creates the legal entity, merchants, accounts, and principals. This legacy route does not require principals to have verified their email, phone, or identity. 
 
 ### Examples
 
@@ -94,6 +94,8 @@ end
 
 Create a legal entity application
 
+Creates a pending draft. To create a root draft, send `legal_entity_application.root` as `true`; otherwise the organization must already have a root legal entity. 
+
 ### Examples
 
 ```ruby
@@ -166,7 +168,7 @@ end
 
 Mint an embed token for a legal entity application
 
-Mints an embed token scoped to this application. Create the application with the API key first. The iframe then uses only this token on the embed routes to read and update the application, add principals, merchant applications, and documents. No request body. Embed tokens are short-lived, so call this again for each iframe request, including when an application that needs information is resumed. 
+Mints an embed token scoped to this application. Create the application with the API key first. The iframe then uses only this token on the embed routes to read and update the application, add principals, merchant applications, and documents. No request body. This token expires after 10 seconds, so call this again for each iframe request, including when an application that needs information is resumed. 
 
 ### Examples
 
@@ -448,9 +450,9 @@ end
 
 > <LegalEntityApplication> update_embed_legal_entity_application(update_legal_entity_application_request)
 
-Update a pending or needs-information legal entity application
+Update an editable legal entity application
 
-Saves the application. When its requirements and principals are ready and at least one principal has verified their email and identity, the application moves to submitted. Otherwise it stays where it is.
+Saves edits to a pending, needs-information, or provisionally approved application. When the application is eligible for submission, it moves to submitted once all requirements are met, the merchant applications have active linked bank accounts, and at least one principal has verified their email, phone, and identity. Otherwise it stays in its current state. 
 
 ### Examples
 
@@ -469,7 +471,7 @@ api_instance = Amos::LegalEntityApplicationsApi.new
 update_legal_entity_application_request = Amos::UpdateLegalEntityApplicationRequest.new({legal_entity_application: Amos::UpdateLegalEntityApplicationInput.new}) # UpdateLegalEntityApplicationRequest | 
 
 begin
-  # Update a pending or needs-information legal entity application
+  # Update an editable legal entity application
   result = api_instance.update_embed_legal_entity_application(update_legal_entity_application_request)
   p result
 rescue Amos::ApiError => e
@@ -485,7 +487,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Update a pending or needs-information legal entity application
+  # Update an editable legal entity application
   data, status_code, headers = api_instance.update_embed_legal_entity_application_with_http_info(update_legal_entity_application_request)
   p status_code # => 2xx
   p headers # => { ... }

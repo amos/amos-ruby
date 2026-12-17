@@ -18,7 +18,7 @@
 | **business_state** | **String** |  | [optional] |
 | **business_postal_code** | **String** |  | [optional] |
 | **business_country** | **String** |  | [optional] |
-| **tax_id_last4** | **String** |  | [optional] |
+| **tax_id** | **String** | Full legal entity tax ID as stored, or null if none is on file. | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
 
@@ -42,7 +42,7 @@ instance = Amos::LegalEntity.new(
   business_state: null,
   business_postal_code: null,
   business_country: null,
-  tax_id_last4: null,
+  tax_id: null,
   created_at: null,
   updated_at: null
 )

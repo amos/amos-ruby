@@ -10,7 +10,7 @@
 | **cancel_at_period_end** | **Boolean** |  | [optional] |
 | **cancelled_at** | **Time** |  | [optional] |
 | **currency** | **String** |  | [optional] |
-| **cycles** | **Integer** |  | [optional] |
+| **cycles** | **Integer** | Null for a subscription without a fixed number of billing cycles. | [optional] |
 | **subscription_plan_id** | **String** |  | [optional] |
 | **customer_id** | **String** |  | [optional] |
 | **payment_method_id** | **String** |  | [optional] |

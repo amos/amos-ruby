@@ -1,6 +1,6 @@
 # Amos::ApplicationSurveysApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -86,7 +86,7 @@ end
 
 ## create_embed_application_survey
 
-> <ApplicationSurvey> create_embed_application_survey(update_application_survey_request)
+> <ApplicationSurvey> create_embed_application_survey(update_application_survey_request, opts)
 
 Create a survey for the embedded application
 
@@ -105,10 +105,13 @@ end
 
 api_instance = Amos::ApplicationSurveysApi.new
 update_application_survey_request = Amos::UpdateApplicationSurveyRequest.new({application_survey: Amos::UpdateApplicationSurveyInput.new}) # UpdateApplicationSurveyRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Create a survey for the embedded application
-  result = api_instance.create_embed_application_survey(update_application_survey_request)
+  result = api_instance.create_embed_application_survey(update_application_survey_request, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling ApplicationSurveysApi->create_embed_application_survey: #{e}"
@@ -119,12 +122,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ApplicationSurvey>, Integer, Hash)> create_embed_application_survey_with_http_info(update_application_survey_request)
+> <Array(<ApplicationSurvey>, Integer, Hash)> create_embed_application_survey_with_http_info(update_application_survey_request, opts)
 
 ```ruby
 begin
   # Create a survey for the embedded application
-  data, status_code, headers = api_instance.create_embed_application_survey_with_http_info(update_application_survey_request)
+  data, status_code, headers = api_instance.create_embed_application_survey_with_http_info(update_application_survey_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ApplicationSurvey>
@@ -138,6 +141,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **update_application_survey_request** | [**UpdateApplicationSurveyRequest**](UpdateApplicationSurveyRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 

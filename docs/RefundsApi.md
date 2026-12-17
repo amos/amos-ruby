@@ -1,6 +1,6 @@
 # Amos::RefundsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -106,7 +106,7 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::RefundsApi.new
-create_refund_request = Amos::CreateRefundRequest.new({refund: Amos::CreateRefundInput.new({parent_transaction_id: 'parent_transaction_id_example'})}) # CreateRefundRequest | 
+create_refund_request = Amos::CreateRefundRequest.new({refund: Amos::CreateRefundInput.new({adjustment_reason: Amos::PaymentAdjustmentReasonInputType::DUPLICATE, parent_transaction_id: 'parent_transaction_id_example'})}) # CreateRefundRequest | 
 opts = {
   x_idempotency_key: 'x_idempotency_key_example' # String | 
 }

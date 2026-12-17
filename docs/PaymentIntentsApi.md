@@ -1,6 +1,6 @@
 # Amos::PaymentIntentsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -310,6 +310,8 @@ end
 
 Retrieve a payment intent by ID
 
+Returns the payment intent. Authorize with the embed token from create. 
+
 ### Examples
 
 ```ruby
@@ -471,8 +473,12 @@ api_instance = Amos::PaymentIntentsApi.new
 opts = {
   page: 56, # Integer | The page of results to retrieve.
   per_page: 56, # Integer | Number of results per page.
+  created_at_from: Time.parse('2026-01-03T00:00:00Z'), # Time | Include records created at or after this RFC 3339 timestamp. A UTC offset or Z is required. Leap-second notation is not supported. 
+  created_at_to: Time.parse('2026-01-04T00:00:00Z'), # Time | Include records created strictly before this RFC 3339 timestamp. A UTC offset or Z is required. Leap-second notation is not supported. 
   id: 'id_example', # String | Filter payment intents by id
-  processor_reference: 'processor_reference_example' # String | 
+  processor_reference: 'processor_reference_example', # String | 
+  payment_link_id: '38400000-8cf0-11bd-b23e-10b96e4ef00d', # String | Only payment intents started from this payment link.
+  metadata: { key: { key: 'inner_example'}} # Hash<String, String> | Only payment intents whose metadata contains every given key and value, for example `metadata[order_id]=100`. 
 }
 
 begin
@@ -508,8 +514,12 @@ end
 | ---- | ---- | ----------- | ----- |
 | **page** | **Integer** | The page of results to retrieve. | [optional] |
 | **per_page** | **Integer** | Number of results per page. | [optional] |
+| **created_at_from** | **Time** | Include records created at or after this RFC 3339 timestamp. A UTC offset or Z is required. Leap-second notation is not supported.  | [optional] |
+| **created_at_to** | **Time** | Include records created strictly before this RFC 3339 timestamp. A UTC offset or Z is required. Leap-second notation is not supported.  | [optional] |
 | **id** | **String** | Filter payment intents by id | [optional] |
 | **processor_reference** | **String** |  | [optional] |
+| **payment_link_id** | **String** | Only payment intents started from this payment link. | [optional] |
+| **metadata** | [**Hash&lt;String, String&gt;**](String.md) | Only payment intents whose metadata contains every given key and value, for example &#x60;metadata[order_id]&#x3D;100&#x60;.  | [optional] |
 
 ### Return type
 

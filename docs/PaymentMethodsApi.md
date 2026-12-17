@@ -1,6 +1,6 @@
 # Amos::PaymentMethodsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -86,7 +86,7 @@ end
 
 List all payment methods
 
-Filter by exactly one of customer_id or payment_intent_id.
+Provide exactly one of `customer_id` or `payment_intent_id` to list the payment methods associated with that customer or payment intent.
 
 ### Examples
 
@@ -108,8 +108,8 @@ api_instance = Amos::PaymentMethodsApi.new
 opts = {
   page: 56, # Integer | The page of results to retrieve.
   per_page: 56, # Integer | Number of results per page.
-  customer_id: 'customer_id_example', # String | The ID of the customer to filter by. Mutually exclusive with payment_intent_id.
-  payment_intent_id: 'payment_intent_id_example' # String | The ID of the payment intent to filter by
+  customer_id: 'customer_id_example', # String | The ID of the customer to filter by. Required if `payment_intent_id` is omitted; do not send both.
+  payment_intent_id: 'payment_intent_id_example' # String | The ID of the payment intent to filter by. Required if `customer_id` is omitted; do not send both.
 }
 
 begin
@@ -145,8 +145,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **page** | **Integer** | The page of results to retrieve. | [optional] |
 | **per_page** | **Integer** | Number of results per page. | [optional] |
-| **customer_id** | **String** | The ID of the customer to filter by. Mutually exclusive with payment_intent_id. | [optional] |
-| **payment_intent_id** | **String** | The ID of the payment intent to filter by | [optional] |
+| **customer_id** | **String** | The ID of the customer to filter by. Required if &#x60;payment_intent_id&#x60; is omitted; do not send both. | [optional] |
+| **payment_intent_id** | **String** | The ID of the payment intent to filter by. Required if &#x60;customer_id&#x60; is omitted; do not send both. | [optional] |
 
 ### Return type
 

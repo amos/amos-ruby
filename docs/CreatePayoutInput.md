@@ -5,8 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **external_account_id** | **String** |  |  |
-| **amount** | **Integer** |  |  |
-| **currency** | **String** |  | [optional] |
+| **amount** | **Integer** | Payout amount in USD cents. |  |
 | **direction** | [**PayoutDirectionType**](PayoutDirectionType.md) |  |  |
 | **prefix** | **String** |  | [optional] |
 | **addenda** | **String** |  | [optional] |
@@ -21,7 +20,6 @@ require 'amos'
 instance = Amos::CreatePayoutInput.new(
   external_account_id: null,
   amount: null,
-  currency: null,
   direction: null,
   prefix: null,
   addenda: null,

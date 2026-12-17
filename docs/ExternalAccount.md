@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
-| **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
+| **metadata** | [**NullablePaymentMetadata**](NullablePaymentMetadata.md) |  | [optional] |
 | **type** | **String** |  | [optional] |
 | **external_bank_account_profile** | [**BankAccountProfile**](BankAccountProfile.md) |  | [optional] |
 | **external_card_profile** | [**CardProfile**](CardProfile.md) |  | [optional] |

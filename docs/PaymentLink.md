@@ -7,10 +7,11 @@
 | **id** | **String** |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
 | **organization_slug** | **String** |  | [optional] |
+| **path** | **String** | Path of the page a payer opens, &#x60;/{organization_slug}/{slug}&#x60;.  | [optional] |
 | **account_id** | **String** |  | [optional] |
 | **slug** | **String** |  | [optional] |
 | **active** | **Boolean** |  | [optional] |
-| **amount_type** | [**PaymentLinkAmountType**](PaymentLinkAmountType.md) |  | [optional] |
+| **amount_type** | [**PaymentLinkAmountResponseType**](PaymentLinkAmountResponseType.md) |  | [optional] |
 | **amount** | **Integer** |  | [optional] |
 | **image_url** | **String** |  | [optional] |
 | **minimum_amount** | **Integer** |  | [optional] |
@@ -36,6 +37,7 @@ instance = Amos::PaymentLink.new(
   id: null,
   organization_id: null,
   organization_slug: null,
+  path: null,
   account_id: null,
   slug: null,
   active: null,

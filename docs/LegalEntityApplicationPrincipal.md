@@ -12,20 +12,20 @@
 | **first_name** | **String** |  | [optional] |
 | **last_name** | **String** |  | [optional] |
 | **email** | **String** |  | [optional] |
-| **date_of_birth** | **String** |  | [optional] |
+| **date_of_birth** | **Date** |  | [optional] |
 | **address_line1** | **String** |  | [optional] |
 | **address_line2** | **String** |  | [optional] |
 | **city** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
 | **country** | **String** |  | [optional] |
 | **postal_code** | **String** |  | [optional] |
-| **stake_percent** | **Integer** |  | [optional] |
+| **stake_percent** | **Float** |  | [optional] |
 | **contact_phone** | **String** |  | [optional] |
 | **tax_id_last4** | **String** |  | [optional] |
 | **title** | **String** |  | [optional] |
-| **email_verified_at** | **Time** | When the principal&#39;s email was confirmed, by entering an emailed code, accepting an invitation, or an admin marking it verified. Reset to null when the email changes. The embedded application moves to submitted only once at least one principal has verified both email and identity. Admin approval requires every principal to have verified their email and identity, unless the underwriter skips that check. The API-key approve route does not.  | [optional] |
+| **email_verified_at** | **Time** | When the principal&#39;s email was confirmed, by entering an emailed code, accepting an invitation, or an admin marking it verified. Reset to null when the email changes. The embedded application moves to submitted only once at least one principal has verified their email, phone, and identity. Admin approval requires every principal to have verified all three, unless the underwriter skips that check. The API-key approve route does not.  | [optional] |
 | **email_manually_verified_at** | **Time** | When an admin marked the principal&#39;s email verified after a check done outside the emailed code. Null when the principal confirmed it themselves, or it is not verified. Changing the email clears it.  | [optional] |
-| **phone_verified_at** | **Time** | When the principal&#39;s &#x60;contact_phone&#x60; was confirmed, by entering a code texted to it or an admin marking it verified. Reset to null when &#x60;contact_phone&#x60; changes.  | [optional] |
+| **phone_verified_at** | **Time** | When the principal&#39;s &#x60;contact_phone&#x60; was confirmed, by entering a code texted to it or an admin marking it verified. Reset to null when &#x60;contact_phone&#x60; changes. Required alongside email and identity for submission and admin approval, as described on &#x60;email_verified_at&#x60;.  | [optional] |
 | **phone_manually_verified_at** | **Time** | When an admin marked the principal&#39;s phone verified after a check done outside the texted code. Null when the principal confirmed it themselves, or it is not verified. Changing &#x60;contact_phone&#x60; clears it.  | [optional] |
 | **invitation_sent_at** | **Time** | When the principal&#39;s open invitation was sent. Null when there is none. | [optional] |
 | **invitation_expires_at** | **Time** | When the principal&#39;s open invitation expires. Null when there is none. | [optional] |
@@ -57,7 +57,7 @@ instance = Amos::LegalEntityApplicationPrincipal.new(
   state: null,
   country: null,
   postal_code: null,
-  stake_percent: null,
+  stake_percent: 12.5,
   contact_phone: null,
   tax_id_last4: null,
   title: null,

@@ -6,8 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** |  |  |
 | **external_account_id** | **String** |  |  |
-| **amount** | **Integer** |  |  |
-| **currency** | **String** |  | [optional] |
+| **amount** | **Integer** | Payout amount in USD cents. |  |
 | **direction** | [**PayoutDirectionType**](PayoutDirectionType.md) |  |  |
 | **prefix** | **String** |  | [optional] |
 | **addenda** | **String** |  | [optional] |
@@ -23,7 +22,6 @@ instance = Amos::CreateBulkPayoutInput.new(
   account_id: null,
   external_account_id: null,
   amount: null,
-  currency: null,
   direction: null,
   prefix: null,
   addenda: null,

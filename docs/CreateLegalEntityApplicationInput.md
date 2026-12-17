@@ -4,6 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **root** | **Boolean** | Set to true to apply for the organization&#39;s first root legal entity. When omitted or false, the draft is for a submerchant and the organization must already have a root legal entity. | [optional] |
 | **legal_name** | **String** |  | [optional] |
 | **entity_type** | [**LegalEntityEntityType**](LegalEntityEntityType.md) |  | [optional] |
 | **ownership_type** | [**LegalEntityOwnershipType**](LegalEntityOwnershipType.md) |  | [optional] |
@@ -23,6 +24,7 @@
 require 'amos'
 
 instance = Amos::CreateLegalEntityApplicationInput.new(
+  root: null,
   legal_name: null,
   entity_type: null,
   ownership_type: null,

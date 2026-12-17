@@ -13,8 +13,10 @@
 | **cvc_check** | **String** |  | [optional] |
 | **cvc_check_message** | **String** |  | [optional] |
 | **external_reference** | **String** |  | [optional] |
-| **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
+| **merchant_advice_code** | **String** |  | [optional] |
+| **metadata** | [**NullablePaymentMetadata**](NullablePaymentMetadata.md) |  | [optional] |
 | **payment_method_id** | **String** |  | [optional] |
+| **processor_id** | **String** |  | [optional] |
 | **payment_transaction_id** | **String** |  | [optional] |
 | **payment_transaction_type** | **String** |  | [optional] |
 | **processor_reference** | **String** |  | [optional] |
@@ -39,8 +41,10 @@ instance = Amos::ProcessorTransaction.new(
   cvc_check: null,
   cvc_check_message: null,
   external_reference: null,
+  merchant_advice_code: null,
   metadata: null,
   payment_method_id: null,
+  processor_id: null,
   payment_transaction_id: null,
   payment_transaction_type: null,
   processor_reference: null,

@@ -1,6 +1,6 @@
 # Amos::CustomersApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -16,7 +16,7 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 
 Create or reuse a customer
 
-Creates a registered customer, or returns the existing customer when `email` or `phone` already belongs to one in the organization. When `email` is sent, reuse is by email only; a phone match is not used as a fallback, so a mistyped email cannot attach to another customer. Reuse does not update the existing record; use PUT to change it. Returns 200 for reuse and 201 for create. 
+Creates a registered customer in the authenticated organization. A new customer requires a name and at least one of email or phone. If an email is supplied, reuse is by email only; otherwise reuse is by phone. A phone already assigned to a different registered customer conflicts with a supplied email. Reuse returns the existing record unchanged; use PUT to update it. 
 
 ### Examples
 
@@ -247,6 +247,8 @@ end
 > <Customer> update_customer(id, update_customer_request)
 
 Update a customer by ID
+
+Updates the supplied fields and promotes a guest customer to registered. Omitted fields are left unchanged.
 
 ### Examples
 

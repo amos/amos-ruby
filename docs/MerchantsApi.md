@@ -1,6 +1,6 @@
 # Amos::MerchantsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -169,6 +169,8 @@ end
 
 Update a merchant by ID
 
+Updates the supplied fields. Omitted fields are left unchanged.
+
 ### Examples
 
 ```ruby
@@ -186,7 +188,7 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::MerchantsApi.new
-id = 'id_example' # String | The ID of the merchant to update
+id = 'id_example' # String | 
 update_merchant_request = Amos::UpdateMerchantRequest.new({merchant: Amos::UpdateMerchantInput.new}) # UpdateMerchantRequest | 
 
 begin
@@ -220,7 +222,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **id** | **String** | The ID of the merchant to update |  |
+| **id** | **String** |  |  |
 | **update_merchant_request** | [**UpdateMerchantRequest**](UpdateMerchantRequest.md) |  |  |
 
 ### Return type

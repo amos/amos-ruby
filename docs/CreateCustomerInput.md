@@ -4,8 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** |  | [optional] |
-| **name** | **String** |  | [optional] |
+| **account_id** | **String** | Ignored. Customers belong to the authenticated organization. | [optional] |
+| **name** | **String** | Required when creating a customer; not needed to reuse an existing customer. | [optional] |
 | **email** | **String** |  | [optional] |
 | **phone** | **String** |  | [optional] |
 | **mailing_address_attributes** | [**MailingAddressInput**](MailingAddressInput.md) |  | [optional] |

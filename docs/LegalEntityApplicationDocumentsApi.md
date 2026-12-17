@@ -1,6 +1,6 @@
 # Amos::LegalEntityApplicationDocumentsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -12,7 +12,7 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 
 ## create_embed_legal_entity_application_document
 
-> <LegalEntityApplicationDocument> create_embed_legal_entity_application_document(create_legal_entity_application_document_request)
+> <LegalEntityApplicationDocument> create_embed_legal_entity_application_document(create_legal_entity_application_document_request, opts)
 
 Create a document for the embedded application
 
@@ -33,10 +33,13 @@ end
 
 api_instance = Amos::LegalEntityApplicationDocumentsApi.new
 create_legal_entity_application_document_request = Amos::CreateLegalEntityApplicationDocumentRequest.new({legal_entity_application_document: Amos::CreateLegalEntityApplicationDocumentInput.new}) # CreateLegalEntityApplicationDocumentRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Create a document for the embedded application
-  result = api_instance.create_embed_legal_entity_application_document(create_legal_entity_application_document_request)
+  result = api_instance.create_embed_legal_entity_application_document(create_legal_entity_application_document_request, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling LegalEntityApplicationDocumentsApi->create_embed_legal_entity_application_document: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<LegalEntityApplicationDocument>, Integer, Hash)> create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request)
+> <Array(<LegalEntityApplicationDocument>, Integer, Hash)> create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request, opts)
 
 ```ruby
 begin
   # Create a document for the embedded application
-  data, status_code, headers = api_instance.create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request)
+  data, status_code, headers = api_instance.create_embed_legal_entity_application_document_with_http_info(create_legal_entity_application_document_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <LegalEntityApplicationDocument>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_legal_entity_application_document_request** | [**CreateLegalEntityApplicationDocumentRequest**](CreateLegalEntityApplicationDocumentRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 

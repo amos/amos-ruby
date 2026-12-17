@@ -8,8 +8,8 @@
 | **legal_name** | **String** |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
 | **legal_entity_id** | **String** | Set when the application is provisionally approved or approved and the legal entity is created.  | [optional] |
-| **entity_type** | [**LegalEntityEntityType**](LegalEntityEntityType.md) |  | [optional] |
-| **ownership_type** | [**LegalEntityOwnershipType**](LegalEntityOwnershipType.md) |  | [optional] |
+| **entity_type** | [**LegalEntityApplicationEntityType**](LegalEntityApplicationEntityType.md) |  | [optional] |
+| **ownership_type** | [**LegalEntityApplicationOwnershipType**](LegalEntityApplicationOwnershipType.md) |  | [optional] |
 | **contact_email** | **String** |  | [optional] |
 | **contact_phone** | **String** |  | [optional] |
 | **business_address_line1** | **String** |  | [optional] |
@@ -20,11 +20,11 @@
 | **business_country** | **String** |  | [optional] |
 | **state** | [**LegalEntityApplicationStateType**](LegalEntityApplicationStateType.md) |  | [optional] |
 | **tax_id_last4** | **String** |  | [optional] |
-| **approved_at** | **Time** |  | [optional] |
-| **denied_at** | **Time** |  | [optional] |
-| **needs_information_at** | **Time** |  | [optional] |
-| **provisionally_approved_at** | **Time** |  | [optional] |
-| **provisional_expires_at** | **Time** |  | [optional] |
+| **approved_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
+| **denied_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
+| **needs_information_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
+| **provisionally_approved_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
+| **provisional_expires_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
 | **decision_reason** | **String** |  | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |

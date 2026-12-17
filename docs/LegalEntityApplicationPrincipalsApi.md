@@ -1,6 +1,6 @@
 # Amos::LegalEntityApplicationPrincipalsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -10,11 +10,14 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 | [**create_embed_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#create_embed_legal_entity_application_principal) | **POST** /embed/legal_entity_application_principals | Create a principal for the embedded application |
 | [**create_embed_legal_entity_application_principal_identity_verification_link_token**](LegalEntityApplicationPrincipalsApi.md#create_embed_legal_entity_application_principal_identity_verification_link_token) | **POST** /embed/legal_entity_application_principals/{id}/identity_verification/link_token | Create a Plaid Identity Verification Link token |
 | [**create_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#create_legal_entity_application_principal) | **POST** /legal_entity_application_principals | Create a legal entity application principal |
+| [**create_legal_entity_principal_invitation**](LegalEntityApplicationPrincipalsApi.md#create_legal_entity_principal_invitation) | **POST** /legal_entities/{legal_entity_id}/principal_invitations | Email an invitation to add a principal to an existing legal entity |
 | [**delete_embed_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#delete_embed_legal_entity_application_principal) | **DELETE** /embed/legal_entity_application_principals/{id} | Delete a principal for the embedded application |
 | [**delete_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#delete_legal_entity_application_principal) | **DELETE** /legal_entity_application_principals/{id} | Delete a legal entity application principal |
 | [**get_embed_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#get_embed_legal_entity_application_principal) | **GET** /embed/legal_entity_application_principals/{id} | Retrieve a principal for the embedded application |
 | [**get_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#get_legal_entity_application_principal) | **GET** /legal_entity_application_principals/{id} | Retrieve a legal entity application principal by ID |
 | [**list_embed_legal_entity_application_principals**](LegalEntityApplicationPrincipalsApi.md#list_embed_legal_entity_application_principals) | **GET** /embed/legal_entity_application_principals | List principals for the embedded application |
+| [**patch_embed_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#patch_embed_legal_entity_application_principal) | **PATCH** /embed/legal_entity_application_principals/{id} | Update a principal for the embedded application (PATCH alias) |
+| [**patch_legal_entity_application_principal**](LegalEntityApplicationPrincipalsApi.md#patch_legal_entity_application_principal) | **PATCH** /legal_entity_application_principals/{id} | Update a legal entity application principal |
 | [**record_embed_legal_entity_application_principal_identity_verification**](LegalEntityApplicationPrincipalsApi.md#record_embed_legal_entity_application_principal_identity_verification) | **POST** /embed/legal_entity_application_principals/{id}/identity_verification | Record a completed Plaid Identity Verification Link session |
 | [**send_embed_legal_entity_application_principal_email_verification**](LegalEntityApplicationPrincipalsApi.md#send_embed_legal_entity_application_principal_email_verification) | **POST** /embed/legal_entity_application_principals/{id}/email_verification | Email a verification code to a principal |
 | [**send_embed_legal_entity_application_principal_invitation**](LegalEntityApplicationPrincipalsApi.md#send_embed_legal_entity_application_principal_invitation) | **POST** /embed/legal_entity_application_principals/{id}/invitation | Email an invitation link to a principal |
@@ -236,7 +239,7 @@ end
 
 ## create_embed_legal_entity_application_principal
 
-> <LegalEntityApplicationPrincipal> create_embed_legal_entity_application_principal(create_legal_entity_application_principal_request)
+> <LegalEntityApplicationPrincipal> create_embed_legal_entity_application_principal(create_legal_entity_application_principal_request, opts)
 
 Create a principal for the embedded application
 
@@ -255,10 +258,13 @@ end
 
 api_instance = Amos::LegalEntityApplicationPrincipalsApi.new
 create_legal_entity_application_principal_request = Amos::CreateLegalEntityApplicationPrincipalRequest.new({legal_entity_application_principal: Amos::CreateLegalEntityApplicationPrincipalInput.new}) # CreateLegalEntityApplicationPrincipalRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Create a principal for the embedded application
-  result = api_instance.create_embed_legal_entity_application_principal(create_legal_entity_application_principal_request)
+  result = api_instance.create_embed_legal_entity_application_principal(create_legal_entity_application_principal_request, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling LegalEntityApplicationPrincipalsApi->create_embed_legal_entity_application_principal: #{e}"
@@ -269,12 +275,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<LegalEntityApplicationPrincipal>, Integer, Hash)> create_embed_legal_entity_application_principal_with_http_info(create_legal_entity_application_principal_request)
+> <Array(<LegalEntityApplicationPrincipal>, Integer, Hash)> create_embed_legal_entity_application_principal_with_http_info(create_legal_entity_application_principal_request, opts)
 
 ```ruby
 begin
   # Create a principal for the embedded application
-  data, status_code, headers = api_instance.create_embed_legal_entity_application_principal_with_http_info(create_legal_entity_application_principal_request)
+  data, status_code, headers = api_instance.create_embed_legal_entity_application_principal_with_http_info(create_legal_entity_application_principal_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <LegalEntityApplicationPrincipal>
@@ -288,6 +294,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_legal_entity_application_principal_request** | [**CreateLegalEntityApplicationPrincipalRequest**](CreateLegalEntityApplicationPrincipalRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 
@@ -436,6 +443,86 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_legal_entity_application_principal_request** | [**CreateLegalEntityApplicationPrincipalRequest**](CreateLegalEntityApplicationPrincipalRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
+
+### Return type
+
+[**LegalEntityApplicationPrincipal**](LegalEntityApplicationPrincipal.md)
+
+### Authorization
+
+[X-Api-Key](../README.md#X-Api-Key), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_legal_entity_principal_invitation
+
+> <LegalEntityApplicationPrincipal> create_legal_entity_principal_invitation(legal_entity_id, create_legal_entity_principal_invitation_request, opts)
+
+Email an invitation to add a principal to an existing legal entity
+
+Creates a pending principal application for the legal entity and emails a single-use link. Does not add an approved principal. The legal entity must belong to the authenticated organization and have an approved legal entity application. No `X-Account-Id` header is needed. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'amos'
+# setup authorization
+Amos.configure do |config|
+  # Configure API key authorization: X-Api-Key
+  config.api_key['X-Api-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-Api-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Amos::LegalEntityApplicationPrincipalsApi.new
+legal_entity_id = '38400000-8cf0-11bd-b23e-10b96e4ef00d' # String | 
+create_legal_entity_principal_invitation_request = Amos::CreateLegalEntityPrincipalInvitationRequest.new({principal_invitation: Amos::CreateLegalEntityPrincipalInvitationRequestPrincipalInvitation.new({email: 'email_example'})}) # CreateLegalEntityPrincipalInvitationRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
+
+begin
+  # Email an invitation to add a principal to an existing legal entity
+  result = api_instance.create_legal_entity_principal_invitation(legal_entity_id, create_legal_entity_principal_invitation_request, opts)
+  p result
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->create_legal_entity_principal_invitation: #{e}"
+end
+```
+
+#### Using the create_legal_entity_principal_invitation_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LegalEntityApplicationPrincipal>, Integer, Hash)> create_legal_entity_principal_invitation_with_http_info(legal_entity_id, create_legal_entity_principal_invitation_request, opts)
+
+```ruby
+begin
+  # Email an invitation to add a principal to an existing legal entity
+  data, status_code, headers = api_instance.create_legal_entity_principal_invitation_with_http_info(legal_entity_id, create_legal_entity_principal_invitation_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LegalEntityApplicationPrincipal>
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->create_legal_entity_principal_invitation_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **legal_entity_id** | **String** |  |  |
+| **create_legal_entity_principal_invitation_request** | [**CreateLegalEntityPrincipalInvitationRequest**](CreateLegalEntityPrincipalInvitationRequest.md) |  |  |
 | **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
@@ -808,6 +895,155 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## patch_embed_legal_entity_application_principal
+
+> <LegalEntityApplicationPrincipal> patch_embed_legal_entity_application_principal(id, update_legal_entity_application_principal_request)
+
+Update a principal for the embedded application (PATCH alias)
+
+Same partial-update behavior and token checks as PUT.
+
+### Examples
+
+```ruby
+require 'time'
+require 'amos'
+# setup authorization
+Amos.configure do |config|
+  # Configure API key authorization: Embed
+  config.api_key['Authorization'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['Authorization'] = 'Bearer'
+end
+
+api_instance = Amos::LegalEntityApplicationPrincipalsApi.new
+id = 'id_example' # String | 
+update_legal_entity_application_principal_request = Amos::UpdateLegalEntityApplicationPrincipalRequest.new({legal_entity_application_principal: Amos::UpdateLegalEntityApplicationPrincipalInput.new}) # UpdateLegalEntityApplicationPrincipalRequest | 
+
+begin
+  # Update a principal for the embedded application (PATCH alias)
+  result = api_instance.patch_embed_legal_entity_application_principal(id, update_legal_entity_application_principal_request)
+  p result
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->patch_embed_legal_entity_application_principal: #{e}"
+end
+```
+
+#### Using the patch_embed_legal_entity_application_principal_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LegalEntityApplicationPrincipal>, Integer, Hash)> patch_embed_legal_entity_application_principal_with_http_info(id, update_legal_entity_application_principal_request)
+
+```ruby
+begin
+  # Update a principal for the embedded application (PATCH alias)
+  data, status_code, headers = api_instance.patch_embed_legal_entity_application_principal_with_http_info(id, update_legal_entity_application_principal_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LegalEntityApplicationPrincipal>
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->patch_embed_legal_entity_application_principal_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_legal_entity_application_principal_request** | [**UpdateLegalEntityApplicationPrincipalRequest**](UpdateLegalEntityApplicationPrincipalRequest.md) |  |  |
+
+### Return type
+
+[**LegalEntityApplicationPrincipal**](LegalEntityApplicationPrincipal.md)
+
+### Authorization
+
+[Embed](../README.md#Embed)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## patch_legal_entity_application_principal
+
+> <LegalEntityApplicationPrincipal> patch_legal_entity_application_principal(id, update_legal_entity_application_principal_request)
+
+Update a legal entity application principal
+
+Compatibility alias for PUT on this path.
+
+### Examples
+
+```ruby
+require 'time'
+require 'amos'
+# setup authorization
+Amos.configure do |config|
+  # Configure API key authorization: X-Api-Key
+  config.api_key['X-Api-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-Api-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Amos::LegalEntityApplicationPrincipalsApi.new
+id = 'id_example' # String | 
+update_legal_entity_application_principal_request = Amos::UpdateLegalEntityApplicationPrincipalRequest.new({legal_entity_application_principal: Amos::UpdateLegalEntityApplicationPrincipalInput.new}) # UpdateLegalEntityApplicationPrincipalRequest | 
+
+begin
+  # Update a legal entity application principal
+  result = api_instance.patch_legal_entity_application_principal(id, update_legal_entity_application_principal_request)
+  p result
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->patch_legal_entity_application_principal: #{e}"
+end
+```
+
+#### Using the patch_legal_entity_application_principal_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LegalEntityApplicationPrincipal>, Integer, Hash)> patch_legal_entity_application_principal_with_http_info(id, update_legal_entity_application_principal_request)
+
+```ruby
+begin
+  # Update a legal entity application principal
+  data, status_code, headers = api_instance.patch_legal_entity_application_principal_with_http_info(id, update_legal_entity_application_principal_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LegalEntityApplicationPrincipal>
+rescue Amos::ApiError => e
+  puts "Error when calling LegalEntityApplicationPrincipalsApi->patch_legal_entity_application_principal_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_legal_entity_application_principal_request** | [**UpdateLegalEntityApplicationPrincipalRequest**](UpdateLegalEntityApplicationPrincipalRequest.md) |  |  |
+
+### Return type
+
+[**LegalEntityApplicationPrincipal**](LegalEntityApplicationPrincipal.md)
+
+### Authorization
+
+[X-Api-Key](../README.md#X-Api-Key), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

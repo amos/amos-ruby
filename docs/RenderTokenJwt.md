@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **allowed_payment_methods** | [**Array&lt;AllowedPaymentMethod&gt;**](AllowedPaymentMethod.md) |  | [optional] |
+| **allowed_payment_methods** | [**Array&lt;AllowedPaymentMethod&gt;**](AllowedPaymentMethod.md) | Payment methods the signed template can offer. | [optional] |
 | **billing_address_options** | [**BillingAddressOptions**](BillingAddressOptions.md) |  | [optional] |
 | **env** | **String** |  | [optional] |
 | **origins** | **Array&lt;String&gt;** |  | [optional] |

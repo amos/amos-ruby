@@ -7,7 +7,7 @@
 | **id** | **String** | Stable event id for this delivery. Identical across retries of the same event; use for idempotent handling.  |  |
 | **webhook_id** | **String** | Id of the webhook endpoint that received this delivery. |  |
 | **event** | [**WebhookEventType**](WebhookEventType.md) |  |  |
-| **data** | **Hash&lt;String, Object&gt;** | Event-specific payload keyed by resource descriptor. |  |
+| **data** | [**WebhookEventPayloadData**](WebhookEventPayloadData.md) |  |  |
 | **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
 
 ## Example

@@ -9,8 +9,8 @@
 | **state** | **String** |  | [optional] |
 | **message** | **String** |  | [optional] |
 | **reason_code** | **String** |  | [optional] |
-| **satisfied_at** | **Time** |  | [optional] |
-| **waived_at** | **Time** |  | [optional] |
+| **satisfied_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
+| **waived_at** | **String** | Legacy UTC timestamp with second precision. | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
 
@@ -25,8 +25,8 @@ instance = Amos::LegalEntityApplicationRequirement.new(
   state: null,
   message: null,
   reason_code: null,
-  satisfied_at: null,
-  waived_at: null,
+  satisfied_at: 2026-09-30 10:11:12 UTC,
+  waived_at: 2026-10-01 14:15:00 UTC,
   created_at: null,
   updated_at: null
 )

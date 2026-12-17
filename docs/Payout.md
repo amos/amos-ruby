@@ -11,7 +11,7 @@
 | **amount** | **Integer** |  | [optional] |
 | **currency** | **String** |  | [optional] |
 | **direction** | [**PayoutDirectionType**](PayoutDirectionType.md) |  | [optional] |
-| **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
+| **metadata** | [**NullablePaymentMetadata**](NullablePaymentMetadata.md) |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
 | **prefix** | **String** |  | [optional] |
 | **public_id** | **String** |  | [optional] |

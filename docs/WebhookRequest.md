@@ -10,7 +10,7 @@
 | **organization_id** | **String** |  | [optional] |
 | **webhook_endpoint_id** | **String** |  | [optional] |
 | **expires_at** | **Time** |  | [optional] |
-| **request_body** | [**WebhookEventPayload**](WebhookEventPayload.md) |  | [optional] |
+| **request_body** | **Object** | The stored delivery payload, normally a WebhookEventPayload; legacy rows can omit the event envelope or store null. | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
 

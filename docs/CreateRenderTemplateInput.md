@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **allowed_payment_methods** | [**Array&lt;AllowedPaymentMethodInput&gt;**](AllowedPaymentMethodInput.md) |  | [optional] |
+| **allowed_payment_methods** | [**Array&lt;AllowedPaymentMethodInput&gt;**](AllowedPaymentMethodInput.md) | Payment methods this template can offer. | [optional] |
 | **billing_address_options** | [**BillingAddressOptions**](BillingAddressOptions.md) |  |  |
 | **currency** | **String** |  | [optional] |
 | **origin_ids** | **Array&lt;String&gt;** |  | [optional] |

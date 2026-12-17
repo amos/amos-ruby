@@ -1,17 +1,18 @@
 # Amos::ProductsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
 | [**create_product**](ProductsApi.md#create_product) | **POST** /products | Create a new product |
 | [**list_products**](ProductsApi.md#list_products) | **GET** /products | List all products |
+| [**patch_product**](ProductsApi.md#patch_product) | **PATCH** /products/{id} | Update a product by ID |
 | [**update_product**](ProductsApi.md#update_product) | **PUT** /products/{id} | Update a product by ID |
 
 
 ## create_product
 
-> <Product> create_product(create_product_request)
+> String create_product(create_product_request, opts)
 
 Create a new product
 
@@ -33,10 +34,13 @@ end
 
 api_instance = Amos::ProductsApi.new
 create_product_request = Amos::CreateProductRequest.new({product: Amos::CreateProductInput.new({name: 'name_example', description: 'description_example'})}) # CreateProductRequest | 
+opts = {
+  x_idempotency_key: 'x_idempotency_key_example' # String | 
+}
 
 begin
   # Create a new product
-  result = api_instance.create_product(create_product_request)
+  result = api_instance.create_product(create_product_request, opts)
   p result
 rescue Amos::ApiError => e
   puts "Error when calling ProductsApi->create_product: #{e}"
@@ -47,15 +51,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<Product>, Integer, Hash)> create_product_with_http_info(create_product_request)
+> <Array(String, Integer, Hash)> create_product_with_http_info(create_product_request, opts)
 
 ```ruby
 begin
   # Create a new product
-  data, status_code, headers = api_instance.create_product_with_http_info(create_product_request)
+  data, status_code, headers = api_instance.create_product_with_http_info(create_product_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <Product>
+  p data # => String
 rescue Amos::ApiError => e
   puts "Error when calling ProductsApi->create_product_with_http_info: #{e}"
 end
@@ -66,10 +70,11 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **create_product_request** | [**CreateProductRequest**](CreateProductRequest.md) |  |  |
+| **x_idempotency_key** | **String** |  | [optional] |
 
 ### Return type
 
-[**Product**](Product.md)
+**String**
 
 ### Authorization
 
@@ -78,7 +83,7 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: text/plain, application/json
 
 
 ## list_products
@@ -154,6 +159,82 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## patch_product
+
+> <Product> patch_product(id, update_product_request)
+
+Update a product by ID
+
+Alias for PUT. Omitted fields are left unchanged.
+
+### Examples
+
+```ruby
+require 'time'
+require 'amos'
+# setup authorization
+Amos.configure do |config|
+  # Configure API key authorization: X-Api-Key
+  config.api_key['X-Api-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-Api-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Amos::ProductsApi.new
+id = 'id_example' # String | 
+update_product_request = Amos::UpdateProductRequest.new({product: Amos::UpdateProductInput.new}) # UpdateProductRequest | 
+
+begin
+  # Update a product by ID
+  result = api_instance.patch_product(id, update_product_request)
+  p result
+rescue Amos::ApiError => e
+  puts "Error when calling ProductsApi->patch_product: #{e}"
+end
+```
+
+#### Using the patch_product_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Product>, Integer, Hash)> patch_product_with_http_info(id, update_product_request)
+
+```ruby
+begin
+  # Update a product by ID
+  data, status_code, headers = api_instance.patch_product_with_http_info(id, update_product_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Product>
+rescue Amos::ApiError => e
+  puts "Error when calling ProductsApi->patch_product_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **update_product_request** | [**UpdateProductRequest**](UpdateProductRequest.md) |  |  |
+
+### Return type
+
+[**Product**](Product.md)
+
+### Authorization
+
+[X-Api-Key](../README.md#X-Api-Key), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

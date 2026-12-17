@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **adjustment_reason** | **String** |  | [optional] |
+| **adjustment_reason** | [**PaymentAdjustmentReasonInputType**](PaymentAdjustmentReasonInputType.md) |  |  |
 | **parent_transaction_id** | **String** |  |  |
 | **description** | **String** |  | [optional] |
 | **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |

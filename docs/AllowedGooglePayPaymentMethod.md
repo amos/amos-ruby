@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **type** | **String** |  |  |
-| **options** | **Object** | No configurable options for Google Pay payment methods. |  |
+| **options** | [**DisabledPaymentMethodResponseOptions**](DisabledPaymentMethodResponseOptions.md) |  |  |
 
 ## Example
 

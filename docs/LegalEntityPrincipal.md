@@ -10,7 +10,7 @@
 | **first_name** | **String** |  | [optional] |
 | **last_name** | **String** |  | [optional] |
 | **email** | **String** |  | [optional] |
-| **date_of_birth** | **String** |  | [optional] |
+| **date_of_birth** | **Date** |  | [optional] |
 | **address_line1** | **String** |  | [optional] |
 | **address_line2** | **String** |  | [optional] |
 | **city** | **String** |  | [optional] |

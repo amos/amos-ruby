@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** |  | [optional] |
 | **description** | **String** |  | [optional] |
-| **active** | **Boolean** |  | [optional] |
+| **active** | **Boolean** | Ignored on update. This operation does not change the active flag. | [optional] |
 | **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
 
 ## Example

@@ -1,6 +1,6 @@
 # Amos::VoidsApi
 
-All URIs are relative to *https://pay-sandbox.amos.com*
+All URIs are relative to *https://api-sandbox.amos.com*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
@@ -15,6 +15,8 @@ All URIs are relative to *https://pay-sandbox.amos.com*
 > <Void> create_void(create_void_request, opts)
 
 Create a void
+
+Void processing is asynchronous. Once an uncaptured authorization is successfully reversed, its charge is cancelled. If that charge is still the current charge on a payment intent awaiting capture, the intent returns to `requires_payment_method` and no longer has a current charge or payment method.
 
 ### Examples
 
@@ -33,7 +35,7 @@ Amos.configure do |config|
 end
 
 api_instance = Amos::VoidsApi.new
-create_void_request = Amos::CreateVoidRequest.new({void: Amos::CreateVoidInput.new({parent_transaction_id: 'parent_transaction_id_example'})}) # CreateVoidRequest | 
+create_void_request = Amos::CreateVoidRequest.new({void: Amos::CreateVoidInput.new({adjustment_reason: Amos::PaymentAdjustmentReasonInputType::DUPLICATE, parent_transaction_id: 'parent_transaction_id_example'})}) # CreateVoidRequest | 
 opts = {
   x_idempotency_key: 'x_idempotency_key_example' # String | 
 }

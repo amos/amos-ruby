@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **events** | [**Array&lt;WebhookEventType&gt;**](WebhookEventType.md) |  | [optional] |
-| **metadata** | **Hash&lt;String, String&gt;** | Additional metadata key-value pairs | [optional] |
+| **metadata** | [**NullablePaymentMetadata**](NullablePaymentMetadata.md) |  | [optional] |
 | **secret** | **String** |  | [optional] |
 | **url** | **String** |  | [optional] |
 | **active** | **Boolean** |  | [optional] |
